@@ -6,22 +6,33 @@ import mysql.connector
 app = Flask(__name__)
 CORS(app)
 
+_esquema_listo = False
+
 def conectar():
-    return mysql.connector.connect(
+    global _esquema_listo
+    conn = mysql.connector.connect(
         host=os.environ.get("DB_HOST","mysql-27028d1c-plantitas.l.aivencloud.com"),
         port=int(os.environ.get("DB_PORT", 16236)),
         user=os.environ.get("DB_USER","avnadmin"),
         password=os.environ.get("DB_PASSWORD","AVNS_i6obPFXEL9WmI8TpD68"),
         database=os.environ.get("DB_NAME", "plantas_db"),
         ssl_disabled=False,
-        connection_timeout=10  # Evita que Gunicorn se congele si Aiven tarda
+        connection_timeout=10
     )
+    if not _esquema_listo:
+        cur = conn.cursor()
+        cur.execute("SHOW COLUMNS FROM control_remoto LIKE 'hum3'")
+        if not cur.fetchone():
+            cur.execute("ALTER TABLE control_remoto ADD COLUMN hum3 FLOAT DEFAULT 0 AFTER hum2")
+            conn.commit()
+        cur.close()
+        _esquema_listo = True
+    return conn
 
 @app.route('/', methods=['GET'])
 def inicio():
-    return jsonify({"estado": "API AquaSmart TESOEM 5S2 conectada a Aiven"})
+    return jsonify({"estado": "API AquaSmart TESOEM 5S2 conectada a Aiven (plantas_db)"})
 
-# RUTA OPTIMIZADA: Trae riego, foco y estado en 1 sola conexión a Aiven
 @app.route('/todo', methods=['GET'])
 def obtener_todo():
     conn = None
@@ -37,6 +48,15 @@ def obtener_todo():
 
         cursor.execute("SELECT * FROM control_remoto WHERE id = 1")
         estado = cursor.fetchone()
+
+        if not estado:
+            cursor.execute(
+                "INSERT IGNORE INTO control_remoto (id, modo_auto, orden_bomba, orden_foco, umbral_min, umbral_max, hum1, hum2, hum3) "
+                "VALUES (1, 1, 0, 0, 10, 80, 0, 0, 0)"
+            )
+            conn.commit()
+            cursor.execute("SELECT * FROM control_remoto WHERE id = 1")
+            estado = cursor.fetchone()
 
         cursor.close()
         return jsonify({"datos": datos, "foco": foco, "estado": estado})
@@ -56,25 +76,6 @@ def obtener_datos():
         filas = cursor.fetchall()
         cursor.close()
         return jsonify(filas)
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
-    finally:
-        if conn and conn.is_connected():
-            conn.close()
-
-@app.route('/guardar', methods=['POST'])
-def guardar_dato():
-    conn = None
-    try:
-        datos = request.json
-        nombre = datos.get('nombre', 'Planta')
-        valor = datos.get('valor', '')
-        conn = conectar()
-        cursor = conn.cursor()
-        cursor.execute("INSERT INTO registros (nombre, valor) VALUES (%s, %s)", (nombre, valor))
-        conn.commit()
-        cursor.close()
-        return jsonify({"mensaje": "Guardado en registros"})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
     finally:
@@ -113,13 +114,19 @@ def obtener_estado():
         if conn and conn.is_connected():
             conn.close()
 
+# Recibe las órdenes desde los botones de la página web
 @app.route('/control', methods=['POST'])
 def actualizar_control():
     conn = None
     try:
-        datos = request.json
+        datos = request.json or {}
         conn = conectar()
         cursor = conn.cursor(dictionary=True)
+
+        # Si se activa Modo Automático, limpiar órdenes manuales previas
+        if 'modo_auto' in datos and int(datos['modo_auto']) == 1:
+            datos.setdefault('orden_bomba', 0)
+            datos.setdefault('orden_foco', 0)
 
         campos = []
         valores = []
@@ -133,14 +140,14 @@ def actualizar_control():
             cursor.execute(sql, tuple(valores))
 
         if 'orden_bomba' in datos:
-            txt_bomba = "Riego manual ACTIVADO desde Web" if int(datos['orden_bomba']) == 1 else "Riego manual DETENIDO desde Web"
+            txt_bomba = "Riego manual ACTIVADO desde Web (GP20)" if int(datos['orden_bomba']) == 1 else "Riego manual DETENIDO desde Web (GP20)"
             cursor.execute("INSERT INTO registros (nombre, valor) VALUES (%s, %s)", ("Sistema Web", txt_bomba))
 
         if 'orden_foco' in datos:
-            txt_foco = "Foco calor ENCENDIDO" if int(datos['orden_foco']) == 1 else "Foco calor APAGADO"
-            cursor.execute("SELECT hum1, hum2 FROM control_remoto WHERE id = 1")
+            txt_foco = "Foco calor ENCENDIDO (GP21)" if int(datos['orden_foco']) == 1 else "Foco calor APAGADO (GP21)"
+            cursor.execute("SELECT hum1, hum2, hum3 FROM control_remoto WHERE id = 1")
             lec = cursor.fetchone()
-            prom = round((lec['hum1'] + lec['hum2']) / 2, 1) if lec else 0
+            prom = round((lec['hum1'] + lec['hum2'] + lec['hum3']) / 3.0, 1) if lec else 0
             cursor.execute(
                 "INSERT INTO registros_foco (evento, humedad, modo) VALUES (%s, %s, %s)",
                 (txt_foco, f"{prom}%", "Manual Web")
@@ -157,14 +164,16 @@ def actualizar_control():
         if conn and conn.is_connected():
             conn.close()
 
+# Endpoint bidireccional para la Raspberry Pi Pico WH (3 sensores + GP20 + GP21)
 @app.route('/telemetria', methods=['POST'])
 def telemetria_pico():
     conn = None
     try:
-        datos = request.json
+        datos = request.json or {}
         hum1 = float(datos.get('hum1', 0))
         hum2 = float(datos.get('hum2', 0))
-        hum_prom = round((hum1 + hum2) / 2.0, 1)
+        hum3 = float(datos.get('hum3', 0))
+        hum_prom = round((hum1 + hum2 + hum3) / 3.0, 1)
         bomba_real = 1 if datos.get('bomba') else 0
         foco_real = 1 if datos.get('foco') else 0
         evento_bomba = datos.get('evento_bomba')
@@ -175,21 +184,21 @@ def telemetria_pico():
         cursor = conn.cursor(dictionary=True)
 
         cursor.execute(
-            "UPDATE control_remoto SET hum1=%s, hum2=%s, bomba_real=%s, foco_real=%s WHERE id=1",
-            (hum1, hum2, bomba_real, foco_real)
+            "UPDATE control_remoto SET hum1=%s, hum2=%s, hum3=%s, bomba_real=%s, foco_real=%s WHERE id=1",
+            (hum1, hum2, hum3, bomba_real, foco_real)
         )
 
         if datos.get('fin_riego_manual'):
             cursor.execute("UPDATE control_remoto SET orden_bomba = 0 WHERE id = 1")
 
         if evento_bomba:
-            detalle = f"{evento_bomba} · Humedad {hum_prom}% (S1:{int(hum1)}% S2:{int(hum2)}%)"
+            detalle = f"{evento_bomba} · Prom {hum_prom}% (S1:{int(hum1)}% S2:{int(hum2)}% S3:{int(hum3)}%)"
             cursor.execute("INSERT INTO registros (nombre, valor) VALUES (%s, %s)", ("Pico WH", detalle))
 
         if evento_foco:
             cursor.execute(
                 "INSERT INTO registros_foco (evento, humedad, modo) VALUES (%s, %s, %s)",
-                (evento_foco, f"{hum_prom}% (S1:{int(hum1)}% S2:{int(hum2)}%)", modo_txt)
+                (evento_foco, f"{hum_prom}% (S1:{int(hum1)}% S2:{int(hum2)}% S3:{int(hum3)}%)", modo_txt)
             )
 
         conn.commit()
