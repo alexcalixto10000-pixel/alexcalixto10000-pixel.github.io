@@ -261,11 +261,11 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
         <span class="model-hint" id="modelHint">Arrastra para girar · Pellizca o rueda para zoom</span>
       </div>
 
-      <!-- 3 SENSORES DE HUMEDAD (GP26, GP27, GP28) -->
+      <!-- 3 SENSORES DE HUMEDAD -->
       <div class="sensors-strip">
-        <div class="sensor-pill"><span>Sensor 1 (GP26)</span><strong id="valHum1">--%</strong></div>
-        <div class="sensor-pill"><span>Sensor 2 (GP27)</span><strong id="valHum2">--%</strong></div>
-        <div class="sensor-pill"><span>Sensor 3 (GP28)</span><strong id="valHum3">--%</strong></div>
+        <div class="sensor-pill"><span>Sensor 1</span><strong id="valHum1">--%</strong></div>
+        <div class="sensor-pill"><span>Sensor 2</span><strong id="valHum2">--%</strong></div>
+        <div class="sensor-pill"><span>Sensor 3</span><strong id="valHum3">--%</strong></div>
       </div>
     </div>
 
@@ -285,7 +285,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
   </section>
 
   <section style="display:flex; flex-direction:column; gap:18px;">
-    <!-- CONTROLES BIDIRECCIONALES HACIA LOS PINES GP20 Y GP21 -->
+    <!-- CONTROLES BIDIRECCIONALES -->
     <div class="controls">
       <div class="card ctrl auto-on" id="autoCard">
         <div class="ctrl-top">
@@ -296,14 +296,14 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
       </div>
 
       <div class="card ctrl">
-        <div class="ctrl-top"><h3>💧 Bomba de Riego (GP20)</h3></div>
-        <p class="desc">Activa o detiene manualmente el relevador de la bomba en el pin GP20.</p>
+        <div class="ctrl-top"><h3>💧 Bomba de Riego</h3></div>
+        <p class="desc">Activa o detiene manualmente el relevador de la bomba de agua.</p>
         <button class="btn btn-primary" id="waterBtn">Encender Bomba</button>
       </div>
 
       <div class="card ctrl">
-        <div class="ctrl-top"><h3>💡 Foco de Calor (GP21)</h3><span class="bulb" id="bulbIcon">💡</span></div>
-        <p class="desc">Activa o apaga manualmente el relevador del foco térmico en el pin GP21.</p>
+        <div class="ctrl-top"><h3>💡 Foco de Calor</h3><span class="bulb" id="bulbIcon">💡</span></div>
+        <p class="desc">Activa o apaga manualmente el relevador del foco térmico.</p>
         <button class="btn btn-ghost" id="focoBtn">Encender Foco</button>
       </div>
     </div>
@@ -314,7 +314,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
         <h3>🌱 Bitácora de Riego y Bomba (Tabla: registros)</h3>
         <button class="btn btn-ghost" id="refreshBtn">↻ Sincronizar</button>
       </div>
-      <p class="sub">Registra cada activación de bomba (GP20) y lectura enviada por la Pico WH</p>
+      <p class="sub">Registra cada activación de bomba y lectura enviada por la Pico WH</p>
 
       <div class="botanical-table-wrap">
         <svg class="vine-corner vine-tr" width="70" height="48" viewBox="0 0 76 52" fill="none">
@@ -335,7 +335,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
       <div class="m-head">
         <h3>🔥 Bitácora del Foco de Calor (Tabla: registros_foco)</h3>
       </div>
-      <p class="sub">Historial de encendido y apagado térmico (GP21) para reducir exceso de humedad</p>
+      <p class="sub">Historial de encendido y apagado térmico para reducir exceso de humedad</p>
 
       <div class="botanical-table-wrap">
         <svg class="vine-corner vine-bl" width="70" height="48" viewBox="0 0 76 52" fill="none">
@@ -406,6 +406,10 @@ try {
 
 const $ = s => document.querySelector(s);
 
+function limpiarPin(txt) {
+  return String(txt || "").replace(/\s*\(GP\d+\)/gi, "");
+}
+
 const mv = $("#plant3d");
 if (mv) {
   mv.addEventListener("error", () => {
@@ -452,12 +456,12 @@ function actualizarUIControl(est) {
   const bombaActiva = state.orden_bomba === 1 || Number(est.bomba_real) === 1;
   const focoActivo = state.orden_foco === 1 || Number(est.foco_real) === 1;
 
-  // Botón bomba (GP20)
+  // Botón bomba
   const wBtn = $("#waterBtn");
   wBtn.textContent = bombaActiva ? "Detener Bomba" : "Encender Bomba";
   wBtn.className = bombaActiva ? "btn btn-danger" : "btn btn-primary";
 
-  // Botón foco (GP21)
+  // Botón foco
   const fBtn = $("#focoBtn");
   fBtn.textContent = focoActivo ? "Apagar Foco" : "Encender Foco";
   fBtn.className = focoActivo ? "btn btn-amber" : "btn btn-ghost";
@@ -471,10 +475,10 @@ function actualizarUIControl(est) {
     mv.setAttribute("exposure", focoActivo ? "1.35" : "1.05");
   }
 
-  // Etiqueta hardware
-  $("#hwStateBadge").textContent = bombaActiva ? "Bomba ON (GP20)" : (focoActivo ? "Foco ON (GP21)" : "Monitoreando");
+  // Etiqueta de estado
+  $("#hwStateBadge").textContent = bombaActiva ? "Bomba ON" : (focoActivo ? "Foco ON" : "Monitoreando");
 
-  // 3 Sensores (GP26, GP27, GP28)
+  // 3 Sensores
   const h1 = Number(est.hum1 || 0);
   const h2 = Number(est.hum2 || 0);
   const h3 = Number(est.hum3 || 0);
@@ -533,7 +537,7 @@ async function sincronizarTodo() {
       return `<tr>
         <td style="width:12%"><strong>#${r.id}</strong></td>
         <td style="width:24%">🌿 ${r.nombre}</td>
-        <td style="width:34%"><span class="badge sky">💧 ${r.valor}</span></td>
+        <td style="width:34%"><span class="badge sky">💧 ${limpiarPin(r.valor)}</span></td>
         <td class="when">${f.line}<div class="clock">🕒 ${f.clock}</div></td>
       </tr>`;
     }).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin registros de riego aún.</td></tr>`;
@@ -543,7 +547,7 @@ async function sincronizarTodo() {
       const encendido = /ENCENDIDO/i.test(r.evento);
       return `<tr>
         <td style="width:12%"><strong>#${r.id}</strong></td>
-        <td style="width:28%"><span class="badge ${encendido ? 'amber' : 'leaf'}">💡 ${r.evento}</span></td>
+        <td style="width:28%"><span class="badge ${encendido ? 'amber' : 'leaf'}">💡 ${limpiarPin(r.evento)}</span></td>
         <td style="width:20%">${r.humedad}</td>
         <td style="width:16%">${r.modo}</td>
         <td class="when">${f.line}<div class="clock">🕒 ${f.clock}</div></td>
@@ -588,12 +592,12 @@ $("#autoToggle").onchange = e => {
 
 $("#waterBtn").onclick = () => {
   const nuevaOrden = state.orden_bomba === 1 ? 0 : 1;
-  enviarOrden({ orden_bomba: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender bomba (GP20)" : "Señal enviada: Apagar bomba (GP20)");
+  enviarOrden({ orden_bomba: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender bomba" : "Señal enviada: Apagar bomba");
 };
 
 $("#focoBtn").onclick = () => {
   const nuevaOrden = state.orden_foco === 1 ? 0 : 1;
-  enviarOrden({ orden_foco: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender foco (GP21)" : "Señal enviada: Apagar foco (GP21)");
+  enviarOrden({ orden_foco: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender foco" : "Señal enviada: Apagar foco");
 };
 
 $("#refreshBtn").onclick = () => {
