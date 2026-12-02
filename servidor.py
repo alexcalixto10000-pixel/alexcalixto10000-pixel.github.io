@@ -114,7 +114,6 @@ def obtener_estado():
         if conn and conn.is_connected():
             conn.close()
 
-# Recibe las órdenes desde los botones de la página web
 @app.route('/control', methods=['POST'])
 def actualizar_control():
     conn = None
@@ -123,7 +122,6 @@ def actualizar_control():
         conn = conectar()
         cursor = conn.cursor(dictionary=True)
 
-        # Si se activa Modo Automático, limpiar órdenes manuales previas
         if 'modo_auto' in datos and int(datos['modo_auto']) == 1:
             datos.setdefault('orden_bomba', 0)
             datos.setdefault('orden_foco', 0)
@@ -164,7 +162,6 @@ def actualizar_control():
         if conn and conn.is_connected():
             conn.close()
 
-# Endpoint bidireccional para la Raspberry Pi Pico WH (3 sensores + GP20 + GP21)
 @app.route('/telemetria', methods=['POST'])
 def telemetria_pico():
     conn = None
