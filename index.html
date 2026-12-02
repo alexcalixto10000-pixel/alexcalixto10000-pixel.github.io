@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AquaSmart · TESOEM Grupo 5S2</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
 :root{
   --bg:#f6faf7; --surface:#ffffff; --surface-alt:#fbfdfb;
@@ -76,20 +77,46 @@ main{max-width:1300px; margin:0 auto; padding:24px 20px 60px; display:grid; grid
 .viewer{display:flex; flex-direction:column; gap:18px;}
 
 .viewer-box{
-  border:1px solid var(--sage-border); border-radius:22px 8px 22px 8px; min-height:360px;
+  border:1px solid var(--sage-border); border-radius:22px 8px 22px 8px; min-height:380px;
   display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
-  padding:20px; background:linear-gradient(180deg, var(--surface) 0%, var(--leaf-soft) 100%);
-  box-shadow:var(--shadow);
+  padding:18px; background:linear-gradient(180deg, var(--surface) 0%, var(--leaf-soft) 100%);
+  box-shadow:var(--shadow); transition:border-color .3s ease, background .3s ease;
+}
+.viewer-box.watering{
+  border-color:var(--sky);
+  background:linear-gradient(180deg, var(--surface) 0%, var(--sky-soft) 100%);
+}
+.viewer-box.heating{
+  border-color:var(--amber);
+  background:linear-gradient(180deg, var(--surface) 0%, var(--amber-soft) 100%);
 }
 .viewer-top{width:100%; display:flex; justify-content:space-between; align-items:center; font-size:.74rem; font-weight:700; color:var(--muted); text-transform:uppercase;}
 .chip-hw{background:var(--surface); color:var(--leaf); border:1px solid var(--sage-border); padding:4px 10px; border-radius:999px}
-.iso-scene{width:100%; max-width:310px; margin:6px auto;}
-.water-drops{opacity:0; transition:opacity .25s ease;}
-.watering .water-drops{opacity:1; animation:dropPulse .7s infinite alternate;}
-@keyframes dropPulse{from{opacity:.45; transform:translateY(-2px)}to{opacity:1; transform:translateY(3px)}}
+
+/* VISOR MODELO 3D BLENDER */
+.model-stage{
+  position:relative; width:100%; height:260px; margin:8px 0;
+  border-radius:16px; overflow:hidden;
+}
+model-viewer{
+  width:100%; height:100%;
+  background:transparent;
+  --poster-color:transparent;
+}
+.model-hint{
+  position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+  font-size:.7rem; color:var(--muted); background:rgba(255,255,255,.78);
+  padding:2px 10px; border-radius:999px; pointer-events:none; white-space:nowrap;
+}
+:root[data-theme="dark"] .model-hint{background:rgba(23,36,29,.78);}
+.model-fallback{
+  display:none; height:100%; align-items:center; justify-content:center; flex-direction:column;
+  gap:6px; padding:16px; font-size:.82rem; color:var(--muted);
+  border:1.5px dashed var(--sage-border); border-radius:14px;
+}
 
 .sensors-strip{
-  width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:8px;
+  width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:6px;
 }
 .sensor-pill{
   background:var(--surface); border:1px solid var(--sage-border); border-radius:12px;
@@ -208,40 +235,31 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
   <section class="viewer">
     <div class="viewer-box" id="viewerStage">
       <div class="viewer-top">
-        <span>Nodo Físico · Pico WH</span>
+        <span>Modelo 3D · Planta</span>
         <span class="chip-hw" id="hwStateBadge">En espera</span>
       </div>
 
-      <!-- Maqueta 3D Isométrica -->
-      <svg class="iso-scene" viewBox="0 0 320 235" fill="none">
-        <polygon points="160,224 32,160 160,96 288,160" fill="#2d7a4f" fill-opacity="0.09" stroke="#4da172" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <!-- Pico WH -->
-        <g transform="translate(44, 128)">
-          <polygon points="34,0 68,17 34,34 0,17" fill="#2d7a4f" stroke="#86efac" stroke-width="1.5"/>
-          <polygon points="0,17 34,34 34,40 0,23" fill="#1d5436"/>
-          <polygon points="34,34 68,17 68,23 34,40" fill="#246842"/>
-          <circle id="picoLed" cx="22" cy="14" r="3.5" fill="#4ade80"/>
-        </g>
-        <!-- Tanque -->
-        <g transform="translate(212, 106)">
-          <path d="M4 16V48C4 54.6 14.7 60 28 60C41.3 60 52 54.6 52 48V16" fill="#60a5fa" fill-opacity="0.18" stroke="#2b7de9" stroke-width="1.5"/>
-          <ellipse cx="28" cy="16" rx="24" ry="12" fill="#eff6ff" stroke="#2b7de9" stroke-width="1.5"/>
-        </g>
-        <path d="M216 138 C190 122, 185 82, 168 88" stroke="#2b7de9" stroke-width="3.5" stroke-linecap="round"/>
-        <g class="water-drops">
-          <circle cx="163" cy="97" r="3" fill="#38bdf8"/>
-          <circle cx="157" cy="106" r="2.5" fill="#2b7de9"/>
-        </g>
-        <!-- Maceta -->
-        <g transform="translate(112, 84)">
-          <path d="M12 36 L22 86 C22 93 74 93 74 86 L84 36 Z" fill="#c97a3a"/>
-          <ellipse cx="48" cy="36" rx="38" ry="15" fill="#df9352"/>
-          <ellipse cx="48" cy="36" rx="32" ry="11" fill="#5c4332"/>
-          <path d="M48 36 C48 22, 46 10, 48 -14" stroke="#2d7a4f" stroke-width="4" stroke-linecap="round"/>
-          <path d="M48 16 C32 14, 22 4, 24 -4 C34 -4, 44 4, 48 16 Z" fill="#4da172"/>
-          <path d="M48 8 C64 6, 74 -4, 72 -12 C62 -12, 52 -4, 48 8 Z" fill="#2d7a4f"/>
-        </g>
-      </svg>
+      <!-- MODELO 3D INTERACTIVO DE BLENDER (plantaweb.glb) -->
+      <div class="model-stage">
+        <model-viewer
+          id="plant3d"
+          src="./plantaweb.glb"
+          alt="Modelo 3D de planta AquaSmart"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1500"
+          rotation-per-second="20deg"
+          shadow-intensity="1"
+          exposure="1.05"
+          environment-image="neutral"
+          interaction-prompt="auto">
+        </model-viewer>
+        <div class="model-fallback" id="modelFallback">
+          <strong>🌱 No se encontró <code>plantaweb.glb</code></strong>
+          <span>Verifica que el archivo <code>plantaweb.glb</code> esté en la misma carpeta que <code>index.html</code> en GitHub.</span>
+        </div>
+        <span class="model-hint" id="modelHint">Arrastra para girar · Pellizca o rueda para zoom</span>
+      </div>
 
       <!-- 3 SENSORES DE HUMEDAD (GP26, GP27, GP28) -->
       <div class="sensors-strip">
@@ -388,6 +406,15 @@ try {
 
 const $ = s => document.querySelector(s);
 
+const mv = $("#plant3d");
+if (mv) {
+  mv.addEventListener("error", () => {
+    mv.style.display = "none";
+    $("#modelHint").style.display = "none";
+    $("#modelFallback").style.display = "flex";
+  });
+}
+
 function fmtFecha(fechaStr) {
   const d = new Date(fechaStr);
   if (isNaN(d)) return { line: fechaStr || "--", clock: "" };
@@ -429,14 +456,20 @@ function actualizarUIControl(est) {
   const wBtn = $("#waterBtn");
   wBtn.textContent = bombaActiva ? "Detener Bomba" : "Encender Bomba";
   wBtn.className = bombaActiva ? "btn btn-danger" : "btn btn-primary";
-  $("#viewerStage").classList.toggle("watering", bombaActiva);
 
   // Botón foco (GP21)
   const fBtn = $("#focoBtn");
   fBtn.textContent = focoActivo ? "Apagar Foco" : "Encender Foco";
   fBtn.className = focoActivo ? "btn btn-amber" : "btn btn-ghost";
   $("#bulbIcon").classList.toggle("on", focoActivo);
-  $("#picoLed").setAttribute("fill", focoActivo ? "#f87171" : (bombaActiva ? "#38bdf8" : "#4ade80"));
+
+  // Efecto visual de riego/calor sobre el visor 3D
+  const stage = $("#viewerStage");
+  stage.classList.toggle("watering", bombaActiva);
+  stage.classList.toggle("heating", !bombaActiva && focoActivo);
+  if (mv) {
+    mv.setAttribute("exposure", focoActivo ? "1.35" : "1.05");
+  }
 
   // Etiqueta hardware
   $("#hwStateBadge").textContent = bombaActiva ? "Bomba ON (GP20)" : (focoActivo ? "Foco ON (GP21)" : "Monitoreando");
