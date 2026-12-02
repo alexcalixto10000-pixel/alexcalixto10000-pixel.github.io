@@ -76,7 +76,7 @@ main{max-width:1300px; margin:0 auto; padding:24px 20px 60px; display:grid; grid
 .viewer{display:flex; flex-direction:column; gap:18px;}
 
 .viewer-box{
-  border:1px solid var(--sage-border); border-radius:22px 8px 22px 8px; min-height:350px;
+  border:1px solid var(--sage-border); border-radius:22px 8px 22px 8px; min-height:360px;
   display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;
   padding:20px; background:linear-gradient(180deg, var(--surface) 0%, var(--leaf-soft) 100%);
   box-shadow:var(--shadow);
@@ -89,55 +89,19 @@ main{max-width:1300px; margin:0 auto; padding:24px 20px 60px; display:grid; grid
 @keyframes dropPulse{from{opacity:.45; transform:translateY(-2px)}to{opacity:1; transform:translateY(3px)}}
 
 .sensors-strip{
-  width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px;
+  width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:8px;
 }
 .sensor-pill{
   background:var(--surface); border:1px solid var(--sage-border); border-radius:12px;
-  padding:8px 12px; display:flex; flex-direction:column; align-items:center;
+  padding:8px 6px; display:flex; flex-direction:column; align-items:center;
 }
-.sensor-pill span{font-size:.72rem; color:var(--muted); font-weight:600}
-.sensor-pill strong{font-size:1.1rem; color:var(--leaf-deep)}
+.sensor-pill span{font-size:.69rem; color:var(--muted); font-weight:600}
+.sensor-pill strong{font-size:1.05rem; color:var(--leaf-deep)}
 
 .gauge-card{padding:20px; display:flex; align-items:center; gap:18px;}
-.gauge-txt{flex:1; min-width:0;}
-.gauge-txt h4{margin:0 0 3px; font-size:.84rem; color:var(--muted); font-weight:600; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+.gauge-txt h4{margin:0 0 3px; font-size:.84rem; color:var(--muted); font-weight:600}
 .gauge-txt .big{font-size:2rem; font-weight:700; line-height:1}
 .gauge-txt .state{margin-top:6px; font-size:.8rem; font-weight:600; padding:3px 11px; border-radius:999px; display:inline-block}
-.gauge-txt .hint{display:block; margin-top:6px; font-size:.74rem; color:var(--muted);}
-
-/* APARTADO SENSOR DE NIVEL DE AGUA (TANQUE) */
-.tank-card{padding:20px; display:flex; align-items:center; gap:18px; position:relative;}
-.tank-visual{
-  width:66px; height:88px; flex:none;
-  border-radius:12px 12px 18px 18px;
-  border:2px solid var(--sky);
-  background:var(--sky-soft);
-  position:relative; overflow:hidden;
-  box-shadow:inset 0 2px 6px rgba(43,125,233,0.12);
-}
-.tank-fill{
-  position:absolute; left:0; right:0; bottom:0;
-  height:34%;
-  background:linear-gradient(180deg, #60a5fa 0%, var(--sky) 100%);
-  border-top:2px dashed rgba(255,255,255,0.85);
-  transition:height .5s ease, background .3s ease, opacity .3s ease;
-  opacity:.35;
-}
-.tank-fill.active{border-top:2px solid rgba(255,255,255,0.9); opacity:.92;}
-.tank-fill.low{background:linear-gradient(180deg, #f87171 0%, var(--red) 100%);}
-.tank-ticks{
-  position:absolute; inset:10px 0;
-  display:flex; flex-direction:column; justify-content:space-between;
-  pointer-events:none; z-index:2;
-}
-.tank-ticks span{
-  display:block; width:12px; height:1.5px;
-  background:rgba(43,125,233,0.45); border-radius:2px;
-}
-.pin-tag{
-  font-size:.68rem; font-weight:700; padding:2px 8px; border-radius:999px;
-  background:var(--sky-soft); color:var(--sky); border:1px solid rgba(43,125,233,0.25);
-}
 
 .controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
 .ctrl{padding:18px; display:flex; flex-direction:column; gap:10px;}
@@ -258,10 +222,9 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
           <polygon points="34,34 68,17 68,23 34,40" fill="#246842"/>
           <circle id="picoLed" cx="22" cy="14" r="3.5" fill="#4ade80"/>
         </g>
-        <!-- Tanque de agua -->
+        <!-- Tanque -->
         <g transform="translate(212, 106)">
           <path d="M4 16V48C4 54.6 14.7 60 28 60C41.3 60 52 54.6 52 48V16" fill="#60a5fa" fill-opacity="0.18" stroke="#2b7de9" stroke-width="1.5"/>
-          <path id="isoTankWater" d="M4 34V48C4 54.6 14.7 60 28 60C41.3 60 52 54.6 52 48V34" fill="#38bdf8" fill-opacity="0.32"/>
           <ellipse cx="28" cy="16" rx="24" ry="12" fill="#eff6ff" stroke="#2b7de9" stroke-width="1.5"/>
         </g>
         <path d="M216 138 C190 122, 185 82, 168 88" stroke="#2b7de9" stroke-width="3.5" stroke-linecap="round"/>
@@ -280,13 +243,14 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
         </g>
       </svg>
 
+      <!-- 3 SENSORES DE HUMEDAD (GP26, GP27, GP28) -->
       <div class="sensors-strip">
         <div class="sensor-pill"><span>Sensor 1 (GP26)</span><strong id="valHum1">--%</strong></div>
         <div class="sensor-pill"><span>Sensor 2 (GP27)</span><strong id="valHum2">--%</strong></div>
+        <div class="sensor-pill"><span>Sensor 3 (GP28)</span><strong id="valHum3">--%</strong></div>
       </div>
     </div>
 
-    <!-- TARJETA HUMEDAD DEL SUSTRATO -->
     <div class="card gauge-card">
       <svg width="84" height="84" viewBox="0 0 86 86">
         <circle cx="43" cy="43" r="36" fill="none" stroke="var(--leaf-soft)" stroke-width="9"/>
@@ -295,32 +259,15 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
         <text id="gaugeNum" x="43" y="49" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">--</text>
       </svg>
       <div class="gauge-txt">
-        <h4>Humedad promedio actual</h4>
+        <h4>Humedad promedio (3 sensores)</h4>
         <div class="big" id="avgLabel">--%</div>
         <span class="state" id="healthState">Sin lectura</span>
-      </div>
-    </div>
-
-    <!-- NUEVO APARTADO: SENSOR DE NIVEL DE AGUA DEL TANQUE -->
-    <div class="card tank-card">
-      <div class="tank-visual" aria-label="Nivel del depósito de agua">
-        <div class="tank-ticks"><span></span><span></span><span></span></div>
-        <div class="tank-fill" id="tankFill"></div>
-      </div>
-      <div class="gauge-txt">
-        <h4>
-          <span>💧 Nivel de agua del tanque</span>
-          <span class="pin-tag" id="tankPinBadge">GP28 · Próximamente</span>
-        </h4>
-        <div class="big" id="tankLabel">--%</div>
-        <span class="state" id="tankState" style="background:var(--sky-soft); color:var(--sky);">Pendiente de sensor físico</span>
-        <span class="hint">Listo para conectar sensor de nivel en ADC2 (GP28)</span>
       </div>
     </div>
   </section>
 
   <section style="display:flex; flex-direction:column; gap:18px;">
-    <!-- CONTROLES BIDIRECCIONALES HACIA LA PICO WH -->
+    <!-- CONTROLES BIDIRECCIONALES HACIA LOS PINES GP20 Y GP21 -->
     <div class="controls">
       <div class="card ctrl auto-on" id="autoCard">
         <div class="ctrl-top">
@@ -331,14 +278,14 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
       </div>
 
       <div class="card ctrl">
-        <div class="ctrl-top"><h3>💧 Bomba de Riego (GP14)</h3></div>
-        <p class="desc">Activa o detiene manualmente la bomba de agua en la Raspberry Pi Pico WH.</p>
+        <div class="ctrl-top"><h3>💧 Bomba de Riego (GP20)</h3></div>
+        <p class="desc">Activa o detiene manualmente el relevador de la bomba en el pin GP20.</p>
         <button class="btn btn-primary" id="waterBtn">Encender Bomba</button>
       </div>
 
       <div class="card ctrl">
-        <div class="ctrl-top"><h3>💡 Foco de Calor (GP15)</h3><span class="bulb" id="bulbIcon">💡</span></div>
-        <p class="desc">Enciende el foco térmico para evaporar exceso de humedad en el sustrato.</p>
+        <div class="ctrl-top"><h3>💡 Foco de Calor (GP21)</h3><span class="bulb" id="bulbIcon">💡</span></div>
+        <p class="desc">Activa o apaga manualmente el relevador del foco térmico en el pin GP21.</p>
         <button class="btn btn-ghost" id="focoBtn">Encender Foco</button>
       </div>
     </div>
@@ -349,7 +296,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
         <h3>🌱 Bitácora de Riego y Bomba (Tabla: registros)</h3>
         <button class="btn btn-ghost" id="refreshBtn">↻ Sincronizar</button>
       </div>
-      <p class="sub">Registra cada activación de bomba y lectura enviada por la Pico WH</p>
+      <p class="sub">Registra cada activación de bomba (GP20) y lectura enviada por la Pico WH</p>
 
       <div class="botanical-table-wrap">
         <svg class="vine-corner vine-tr" width="70" height="48" viewBox="0 0 76 52" fill="none">
@@ -370,7 +317,7 @@ footer{text-align:center; color:var(--muted); font-size:.8rem; padding:10px 20px
       <div class="m-head">
         <h3>🔥 Bitácora del Foco de Calor (Tabla: registros_foco)</h3>
       </div>
-      <p class="sub">Historial de encendido y apagado térmico para reducir exceso de humedad</p>
+      <p class="sub">Historial de encendido y apagado térmico (GP21) para reducir exceso de humedad</p>
 
       <div class="botanical-table-wrap">
         <svg class="vine-corner vine-bl" width="70" height="48" viewBox="0 0 76 52" fill="none">
@@ -478,13 +425,13 @@ function actualizarUIControl(est) {
   const bombaActiva = state.orden_bomba === 1 || Number(est.bomba_real) === 1;
   const focoActivo = state.orden_foco === 1 || Number(est.foco_real) === 1;
 
-  // Botón bomba
+  // Botón bomba (GP20)
   const wBtn = $("#waterBtn");
   wBtn.textContent = bombaActiva ? "Detener Bomba" : "Encender Bomba";
   wBtn.className = bombaActiva ? "btn btn-danger" : "btn btn-primary";
   $("#viewerStage").classList.toggle("watering", bombaActiva);
 
-  // Botón foco
+  // Botón foco (GP21)
   const fBtn = $("#focoBtn");
   fBtn.textContent = focoActivo ? "Apagar Foco" : "Encender Foco";
   fBtn.className = focoActivo ? "btn btn-amber" : "btn btn-ghost";
@@ -492,14 +439,16 @@ function actualizarUIControl(est) {
   $("#picoLed").setAttribute("fill", focoActivo ? "#f87171" : (bombaActiva ? "#38bdf8" : "#4ade80"));
 
   // Etiqueta hardware
-  $("#hwStateBadge").textContent = bombaActiva ? "Bomba ON" : (focoActivo ? "Foco Calor ON" : "Monitoreando");
+  $("#hwStateBadge").textContent = bombaActiva ? "Bomba ON (GP20)" : (focoActivo ? "Foco ON (GP21)" : "Monitoreando");
 
-  // Sensores S1 y S2
+  // 3 Sensores (GP26, GP27, GP28)
   const h1 = Number(est.hum1 || 0);
   const h2 = Number(est.hum2 || 0);
-  const prom = Math.round((h1 + h2) / 2);
+  const h3 = Number(est.hum3 || 0);
+  const prom = Math.round((h1 + h2 + h3) / 3);
   $("#valHum1").textContent = h1.toFixed(1) + "%";
   $("#valHum2").textContent = h2.toFixed(1) + "%";
+  $("#valHum3").textContent = h3.toFixed(1) + "%";
   $("#avgLabel").textContent = prom + "%";
   $("#gaugeNum").textContent = prom + "%";
 
@@ -515,40 +464,6 @@ function actualizarUIControl(est) {
   } else {
     hs.textContent = "Humedad óptima";
     hs.style.background = "var(--leaf-soft)"; hs.style.color = "var(--leaf-deep)";
-  }
-
-  // Sensor de nivel de agua (se activa automáticamente cuando exista est.nivel_agua)
-  const fill = $("#tankFill");
-  const ts = $("#tankState");
-  if (est.nivel_agua !== undefined && est.nivel_agua !== null) {
-    const nivel = Math.max(0, Math.min(100, Math.round(Number(est.nivel_agua))));
-    $("#tankLabel").textContent = nivel + "%";
-    $("#tankPinBadge").textContent = "GP28 · En línea";
-    fill.style.height = nivel + "%";
-    fill.classList.add("active");
-    fill.classList.toggle("low", nivel <= 20);
-
-    // Sincronizar nivel visual en el tanque isométrico (Y entre 18 lleno y 47 vacío)
-    const yTop = Math.round(47 - (nivel / 100) * 29);
-    $("#isoTankWater").setAttribute("d", `M4 ${yTop}V48C4 54.6 14.7 60 28 60C41.3 60 52 54.6 52 48V${yTop}`);
-
-    if (nivel <= 20) {
-      ts.textContent = "Nivel bajo · Rellenar tanque";
-      ts.style.background = "var(--red-soft)"; ts.style.color = "var(--red)";
-    } else if (nivel <= 50) {
-      ts.textContent = "Nivel medio disponible";
-      ts.style.background = "var(--amber-soft)"; ts.style.color = "var(--amber)";
-    } else {
-      ts.textContent = "Depósito con buen nivel";
-      ts.style.background = "var(--sky-soft)"; ts.style.color = "var(--sky)";
-    }
-  } else {
-    $("#tankLabel").textContent = "--%";
-    $("#tankPinBadge").textContent = "GP28 · Próximamente";
-    fill.style.height = "34%";
-    fill.classList.remove("active", "low");
-    ts.textContent = "Pendiente de sensor físico";
-    ts.style.background = "var(--sky-soft)"; ts.style.color = "var(--sky)";
   }
 }
 
@@ -580,7 +495,6 @@ async function sincronizarTodo() {
 
     actualizarUIControl(estado);
 
-    // Pintar Tabla 1 (Riego)
     $("#rowsRiego").innerHTML = datos.length ? datos.map(r => {
       const f = fmtFecha(r.fecha);
       return `<tr>
@@ -591,7 +505,6 @@ async function sincronizarTodo() {
       </tr>`;
     }).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin registros de riego aún.</td></tr>`;
 
-    // Pintar Tabla 2 (Foco de Calor)
     $("#rowsFoco").innerHTML = focos.length ? focos.map(r => {
       const f = fmtFecha(r.fecha);
       const encendido = /ENCENDIDO/i.test(r.evento);
@@ -635,7 +548,6 @@ async function enviarOrden(payload, mensajeToast) {
   }
 }
 
-// Eventos de botones
 $("#autoToggle").onchange = e => {
   const val = e.target.checked ? 1 : 0;
   enviarOrden({ modo_auto: val }, val ? "Modo automático ACTIVADO" : "Modo manual ACTIVADO");
@@ -643,12 +555,12 @@ $("#autoToggle").onchange = e => {
 
 $("#waterBtn").onclick = () => {
   const nuevaOrden = state.orden_bomba === 1 ? 0 : 1;
-  enviarOrden({ orden_bomba: nuevaOrden }, nuevaOrden ? "Orden enviada: Encender bomba" : "Orden enviada: Apagar bomba");
+  enviarOrden({ orden_bomba: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender bomba (GP20)" : "Señal enviada: Apagar bomba (GP20)");
 };
 
 $("#focoBtn").onclick = () => {
   const nuevaOrden = state.orden_foco === 1 ? 0 : 1;
-  enviarOrden({ orden_foco: nuevaOrden }, nuevaOrden ? "Orden enviada: Encender foco" : "Orden enviada: Apagar foco");
+  enviarOrden({ orden_foco: nuevaOrden }, nuevaOrden ? "Señal enviada: Encender foco (GP21)" : "Señal enviada: Apagar foco (GP21)");
 };
 
 $("#refreshBtn").onclick = () => {
