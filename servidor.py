@@ -15,10 +15,10 @@ def obtener_conexion():
     global _esquema_listo, _db_conn
     if _db_conn is None or not _db_conn.is_connected():
         _db_conn = mysql.connector.connect(
-            host=os.environ.get("DB_HOST"),
-            port=int(os.environ.get("DB_PORT", 3306)),
-            user=os.environ.get("DB_USER"),
-            password=os.environ.get("DB_PASSWORD"),
+            host=os.environ.get("DB_HOST","mysql-27028d1c-plantitas.l.aivencloud.com"),
+            port=int(os.environ.get("DB_PORT", 16236)),
+            user=os.environ.get("DB_USER","avnadmin"),
+            password=os.environ.get("DB_PASSWORD","AVNS_i6obPFXEL9WmI8TpD68"),
             database=os.environ.get("DB_NAME", "plantas_db"),
             ssl_disabled=False,
             connection_timeout=10
