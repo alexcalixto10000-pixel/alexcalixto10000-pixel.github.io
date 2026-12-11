@@ -1,67 +1,44 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<!-- Esto es para los datos básicos de la página, fuentes y el visor 3D -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AquaSmart · TESOEM Grupo 5S2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fira+Code:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fira+Code:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600;1,9..144,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
 <style>
-/* Esto es para los colores y estilos del modo oscuro y claro */
 :root{
-  --bg:#060b08;
-  --surface:rgba(13, 24, 19, 0.88);
-  --surface-solid:#0d1813;
-  --surface-alt:#14241d;
-  --ink:#f2fbf6;
-  --muted:#a4c0b1;
-  --leaf:#10b981;
-  --leaf-light:#34d399;
-  --leaf-deep:#6ee7b7;
-  --leaf-soft:rgba(16, 185, 129, 0.14);
-  --sage-border:rgba(52, 211, 153, 0.22);
-  --gold:#facc15;
-  --gold-soft:rgba(250, 204, 21, 0.14);
-  --sky:#0ea5e9;
-  --sky-light:#38bdf8;
-  --sky-soft:rgba(56, 189, 248, 0.15);
-  --amber:#f59e0b;
-  --amber-soft:rgba(251, 191, 36, 0.16);
-  --red:#ef4444;
-  --red-soft:rgba(248, 113, 113, 0.16);
-  --shadow:0 16px 38px -8px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(52, 211, 153, 0.06);
-  --shadow-hover:0 22px 46px -8px rgba(0, 0, 0, 0.8), 0 0 24px rgba(16, 185, 129, 0.14);
+  --bg:#060b08; --surface:rgba(13,24,19,.84); --surface-solid:#0d1813; --surface-alt:#14241d;
+  --ink:#f2fbf6; --muted:#a4c0b1;
+  --leaf:#10b981; --leaf-light:#34d399; --leaf-deep:#6ee7b7; --leaf-soft:rgba(16,185,129,.14);
+  --sage-border:rgba(52,211,153,.24);
+  --gold:#facc15; --gold-soft:rgba(250,204,21,.14);
+  --sky:#0ea5e9; --sky-light:#38bdf8; --sky-soft:rgba(56,189,248,.15);
+  --amber:#f59e0b; --amber-soft:rgba(251,191,36,.16);
+  --red:#ef4444; --red-soft:rgba(248,113,113,.16);
+  --shadow:0 16px 38px -8px rgba(0,0,0,.65),0 0 0 1px rgba(52,211,153,.06);
+  --shadow-hover:0 22px 46px -8px rgba(0,0,0,.8),0 0 24px rgba(16,185,129,.14);
+  --mosaic:#34d399; --mosaic-op:.11;
+  --font-serif:"Fraunces",Georgia,serif;
   --font-display:"Space Grotesk",system-ui,sans-serif;
   --font-body:"DM Sans",system-ui,-apple-system,sans-serif;
+  --font-hand:"Caveat","Segoe Script","Comic Sans MS",cursive;
   --font-mono:"Fira Code",monospace;
+  /* Mosaico de plantas: brote, hoja, helecho, gota y semillas (solo línea) */
+  --tile:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><g transform='translate(36 74) rotate(-22)'><path d='M0 0V-38M0 -14C-14 -15 -22 -25 -20 -35C-8 -35 -1 -27 0 -14ZM0 -24C12 -25 20 -35 18 -45C6 -45 -1 -37 0 -24Z'/></g><g transform='translate(150 46) rotate(32)'><path d='M0 0C14 -18 38 -18 52 0C38 18 14 18 0 0ZM0 0H52M14 0L24 -8M14 0L24 8M30 0L40 -7M30 0L40 7'/></g><g transform='translate(66 214) rotate(-58)'><path d='M0 0C30 -6 60 -4 92 8M14 -2L10 -13M30 -3L26 -14M46 -2L43 -12M62 0L60 -9M14 -2L18 8M30 -3L34 7M46 -2L50 7M62 0L66 8'/></g><path transform='translate(192 176)' d='M0 -20C11 -5 13 1 13 7A13 13 0 0 1 -13 7C-13 1 -11 -5 0 -20Z'/><circle cx='205' cy='105' r='2.4' fill='black'/><circle cx='213' cy='117' r='1.6' fill='black'/><circle cx='196' cy='114' r='1.6' fill='black'/></svg>");
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#eef6f1;
-  --surface:rgba(255, 255, 255, 0.90);
-  --surface-solid:#ffffff;
-  --surface-alt:#f4faf6;
-  --ink:#12241b;
-  --muted:#526b5e;
-  --leaf:#16804d;
-  --leaf-light:#22a867;
-  --leaf-deep:#0f5734;
-  --leaf-soft:#e2f5eb;
-  --sage-border:rgba(22, 128, 77, 0.20);
-  --gold:#b47b09;
-  --gold-soft:#fef6df;
-  --sky:#0284c7;
-  --sky-light:#38bdf8;
-  --sky-soft:#e0f2fe;
-  --amber:#d97706;
-  --amber-soft:#fef3c7;
-  --red:#dc2626;
-  --red-soft:#fee2e2;
-  --shadow:0 12px 30px -8px rgba(18, 68, 42, 0.12);
-  --shadow-hover:0 18px 38px -8px rgba(18, 68, 42, 0.18);
+  --bg:#eef6f1; --surface:rgba(255,255,255,.86); --surface-solid:#fff; --surface-alt:#f4faf6;
+  --ink:#12241b; --muted:#526b5e;
+  --leaf:#16804d; --leaf-light:#22a867; --leaf-deep:#0f5734; --leaf-soft:#e2f5eb;
+  --sage-border:rgba(22,128,77,.22);
+  --gold:#b47b09; --gold-soft:#fef6df; --sky:#0284c7; --sky-soft:#e0f2fe;
+  --amber:#d97706; --amber-soft:#fef3c7; --red:#dc2626; --red-soft:#fee2e2;
+  --shadow:0 12px 30px -8px rgba(18,68,42,.12); --shadow-hover:0 18px 38px -8px rgba(18,68,42,.18);
+  --mosaic:#16804d; --mosaic-op:.14;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -69,357 +46,234 @@ html,body{margin:0;padding:0}
 body{
   background-color:var(--bg);
   background-image:
-    radial-gradient(at 8% 4%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
-    radial-gradient(at 92% 12%, rgba(56, 189, 248, 0.12) 0px, transparent 44%),
-    radial-gradient(at 80% 96%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-    linear-gradient(rgba(52, 211, 153, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
-  background-size:100% 100%, 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:15px;
-  line-height:1.5;
-  min-height:100vh;
+    radial-gradient(at 8% 4%,rgba(16,185,129,.16) 0,transparent 48%),
+    radial-gradient(at 92% 12%,rgba(56,189,248,.12) 0,transparent 44%),
+    radial-gradient(at 80% 96%,rgba(16,185,129,.12) 0,transparent 50%);
+  color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.55; min-height:100vh;
 }
-h1,h2,h3,h4,.crest-meta strong,.btn,.badge,.chip-hw,.tag-5s2{
-  font-family:var(--font-display);
+/* Fondo de mosaico de plantas: dos capas de distinto tamaño, coloreadas con --mosaic */
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:var(--mosaic); opacity:var(--mosaic-op);
+  -webkit-mask-image:var(--tile),var(--tile); mask-image:var(--tile),var(--tile);
+  -webkit-mask-size:240px,150px; mask-size:240px,150px;
+  -webkit-mask-position:0 0,70px 90px; mask-position:0 0,70px 90px;
 }
+h1,h2,h3,h4{margin:0}
 .mono{font-family:var(--font-mono)}
+button{font-family:var(--font-display)}
+:focus-visible{outline:2px solid var(--leaf-light); outline-offset:2px}
 
-/* Esto es para la barra de arriba (título, estado y botones) */
+/* ENCABEZADO */
 header{
-  position:sticky; top:0; z-index:20;
-  background:rgba(7, 13, 10, 0.82);
-  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-  padding:14px 26px; display:flex; align-items:center; justify-content:space-between;
-  gap:14px; flex-wrap:wrap;
-  border-bottom:1px solid var(--sage-border);
-  box-shadow:0 8px 28px rgba(0, 0, 0, 0.45);
+  position:sticky; top:0; z-index:20; padding:14px 26px; display:flex; align-items:center;
+  justify-content:space-between; gap:14px; flex-wrap:wrap;
+  background:rgba(7,13,10,.8); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--sage-border); box-shadow:0 8px 28px rgba(0,0,0,.45);
 }
-:root[data-theme="light"] header{background:rgba(255, 255, 255, 0.85); box-shadow:0 4px 20px rgba(0,0,0,0.05);}
+:root[data-theme="light"] header{background:rgba(255,255,255,.85); box-shadow:0 4px 20px rgba(0,0,0,.05)}
 .brand{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
 .tesoem-crest{
-  display:flex; align-items:center; gap:11px;
-  background:linear-gradient(135deg, var(--surface-alt), var(--surface-solid));
-  border:1px solid var(--sage-border);
-  border-radius:16px 6px 16px 6px; padding:7px 14px;
-  box-shadow:0 4px 16px rgba(0, 0, 0, 0.35);
+  display:flex; align-items:center; gap:11px; padding:7px 14px;
+  background:linear-gradient(135deg,var(--surface-alt),var(--surface-solid));
+  border:1px solid var(--sage-border); border-radius:16px 6px 16px 6px; box-shadow:0 4px 16px rgba(0,0,0,.35);
 }
 .crest-meta{display:flex; flex-direction:column; line-height:1.15}
-.crest-meta span{font-family:var(--font-mono); font-size:.64rem; font-weight:700; letter-spacing:1.2px; color:var(--leaf-light); text-transform:uppercase}
-.crest-meta strong{font-size:.95rem; font-weight:700; color:var(--ink)}
-.brand h1{
-  margin:0; font-size:1.5rem; font-weight:700; letter-spacing:-0.03em;
-  display:flex; align-items:center; gap:10px;
-}
+.crest-meta span{font-family:var(--font-display); font-size:.72rem; font-weight:600; letter-spacing:.04em; color:var(--leaf-light)}
+.crest-meta strong{font-family:var(--font-serif); font-size:1.05rem; font-weight:700}
+.brand h1{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .gradient-title{
-  background:linear-gradient(120deg, #ffffff 10%, var(--leaf-deep) 55%, var(--leaf-light) 100%);
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  font-family:var(--font-serif); font-style:italic; font-weight:700; font-size:2rem; letter-spacing:-.02em;
+  line-height:1.1; padding-right:.12em;
+  background:linear-gradient(120deg,#fff 5%,var(--leaf-deep) 50%,var(--leaf-light) 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
-:root[data-theme="light"] .gradient-title{
-  background:linear-gradient(120deg, #0f5734, #22a867);
-  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-}
+:root[data-theme="light"] .gradient-title{background:linear-gradient(120deg,#0f5734,#22a867); -webkit-background-clip:text; background-clip:text}
 .tag-5s2{
-  background:var(--gold-soft);
-  color:#fde047; border:1px solid rgba(250, 204, 21, 0.38);
-  font-size:.72rem; font-weight:700; letter-spacing:.04em;
-  padding:3px 11px; border-radius:999px;
+  font-family:var(--font-display); font-size:.78rem; font-weight:600; padding:3px 11px; border-radius:999px;
+  background:var(--gold-soft); color:#fde047; border:1px solid rgba(250,204,21,.38);
 }
-:root[data-theme="light"] .tag-5s2{color:#9a6700; border-color:rgba(180,123,9,0.35)}
-.brand p{margin:2px 0 0; font-size:.8rem; color:var(--muted); font-weight:400}
+:root[data-theme="light"] .tag-5s2{color:#9a6700; border-color:rgba(180,123,9,.35)}
+.brand p{margin:0; font-family:var(--font-hand); font-size:1.2rem; line-height:1.1; color:var(--muted)}
 
 .head-actions{display:flex; align-items:center; gap:9px}
 .status-pill{
-  display:flex; align-items:center; gap:8px; background:var(--surface-alt);
-  border:1px solid var(--sage-border); padding:7px 15px; border-radius:999px;
-  font-size:.81rem; font-weight:600; color:var(--ink);
+  display:flex; align-items:center; gap:8px; padding:7px 15px; border-radius:999px;
+  background:var(--surface-alt); border:1px solid var(--sage-border);
+  font-family:var(--font-display); font-size:.82rem; font-weight:600;
 }
 .dot{width:9px; height:9px; border-radius:50%; background:#eab308; position:relative}
 .dot.ok{background:#22c55e; box-shadow:0 0 10px rgba(34,197,94,.65)}
-.dot.ok::after{
-  content:""; position:absolute; inset:-3px; border-radius:50%;
-  border:2px solid #4ade80; animation:ping 1.8s cubic-bezier(0,0,0.2,1) infinite;
-}
+.dot.ok::after{content:""; position:absolute; inset:-3px; border-radius:50%; border:2px solid #4ade80; animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
 .dot.off{background:#f87171; box-shadow:0 0 10px rgba(248,113,113,.5)}
 @keyframes ping{75%,100%{transform:scale(1.9); opacity:0}}
-
 .icon-btn{
-  background:var(--surface-alt); border:1px solid var(--sage-border); color:var(--ink);
-  width:40px; height:40px; border-radius:13px; cursor:pointer; font-size:1.05rem;
-  display:grid; place-items:center; transition:all .2s ease;
+  width:40px; height:40px; border-radius:13px; cursor:pointer; font-size:1.05rem; display:grid; place-items:center;
+  background:var(--surface-alt); border:1px solid var(--sage-border); color:var(--ink); transition:all .2s ease;
 }
-.icon-btn:hover{background:var(--leaf-soft); transform:translateY(-1px); border-color:var(--leaf-light)}
+.icon-btn:hover{background:var(--leaf-soft); border-color:var(--leaf-light)}
 
-/* Esto es para acomodar las dos columnas de la página */
-main{
-  max-width:1340px; margin:0 auto; padding:26px 22px 64px;
-  display:grid; grid-template-columns:1.02fr 1.65fr; gap:24px;
-}
-@media (max-width:960px){ main{grid-template-columns:1fr;} }
-
+/* LAYOUT */
+main{position:relative; max-width:1340px; margin:0 auto; padding:26px 22px 48px; display:grid; grid-template-columns:1.02fr 1.65fr; gap:24px}
+@media (max-width:960px){main{grid-template-columns:1fr}}
 .card{
-  background:var(--surface);
-  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--sage-border);
-  border-radius:22px; box-shadow:var(--shadow);
+  position:relative; background:var(--surface); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--sage-border); border-radius:24px 8px 24px 8px; box-shadow:var(--shadow);
   transition:transform .22s ease, box-shadow .22s ease, border-color .25s ease;
 }
-.viewer{display:flex; flex-direction:column; gap:20px;}
+.viewer{display:flex; flex-direction:column; gap:20px}
 
-/* Esto es para la caja del modelo 3D y sus efectos de riego o calor */
+/* VISOR 3D */
 .viewer-box{
-  position:relative; overflow:hidden;
-  border:1.5px solid var(--sage-border); border-radius:26px 10px 26px 10px;
-  min-height:420px; display:flex; flex-direction:column; align-items:center; justify-content:space-between;
-  padding:20px;
-  background:radial-gradient(circle at 50% 38%, rgba(16, 185, 129, 0.16) 0%, var(--surface-solid) 75%);
-  box-shadow:var(--shadow);
+  position:relative; overflow:hidden; min-height:420px; padding:20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:space-between;
+  border:1.5px solid var(--sage-border); border-radius:28px 10px 28px 10px; box-shadow:var(--shadow);
+  background:radial-gradient(circle at 50% 38%,rgba(16,185,129,.16) 0,var(--surface-solid) 75%);
+  transition:border-color .3s ease;
 }
-.viewer-box.watering{
-  border-color:var(--sky-light);
-  background:radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.22) 0%, var(--surface-solid) 75%);
-  box-shadow:0 16px 40px -6px rgba(14, 165, 233, 0.28);
-}
-.viewer-box.heating{
-  border-color:var(--amber);
-  background:radial-gradient(circle at 50% 38%, rgba(251, 191, 36, 0.24) 0%, var(--surface-solid) 75%);
-  box-shadow:0 16px 40px -6px rgba(245, 158, 11, 0.28);
-}
-.viewer-top{
-  width:100%; display:flex; justify-content:space-between; align-items:center; z-index:3;
-  font-family:var(--font-display); font-size:.76rem; font-weight:700; letter-spacing:.08em; color:var(--muted); text-transform:uppercase;
-}
+.viewer-box.watering{border-color:var(--sky-light); background:radial-gradient(circle at 50% 38%,rgba(56,189,248,.22) 0,var(--surface-solid) 75%); box-shadow:0 16px 40px -6px rgba(14,165,233,.28)}
+.viewer-box.heating{border-color:var(--amber); background:radial-gradient(circle at 50% 38%,rgba(251,191,36,.24) 0,var(--surface-solid) 75%); box-shadow:0 16px 40px -6px rgba(245,158,11,.28)}
+.viewer-top{width:100%; display:flex; justify-content:space-between; align-items:center; z-index:3}
+.viewer-top > span:first-child{font-family:var(--font-serif); font-style:italic; font-weight:600; font-size:1.15rem; color:var(--ink)}
 .chip-hw{
+  font-family:var(--font-display); font-size:.8rem; font-weight:700; padding:5px 13px; border-radius:999px;
   background:var(--surface-alt); color:var(--leaf-deep); border:1px solid var(--sage-border);
-  padding:5px 13px; border-radius:999px; font-size:.75rem; font-weight:700;
 }
-.viewer-box.watering .chip-hw{color:#7dd3fc; border-color:rgba(56,189,248,0.45)}
-.viewer-box.heating .chip-hw{color:#fde68a; border-color:rgba(251,191,36,0.45)}
-
-.model-stage{
-  position:relative; width:100%; height:280px; margin:6px 0;
-  border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center;
-}
+.viewer-box.watering .chip-hw{color:#7dd3fc; border-color:rgba(56,189,248,.45)}
+.viewer-box.heating .chip-hw{color:#fde68a; border-color:rgba(251,191,36,.45)}
+.model-stage{position:relative; width:100%; height:280px; margin:6px 0; border-radius:18px; overflow:hidden; display:flex; align-items:center; justify-content:center}
 .model-stage::before{
-  content:""; position:absolute; bottom:18px; width:220px; height:56px;
-  background:radial-gradient(ellipse at center, rgba(52, 211, 153, 0.32) 0%, transparent 72%);
-  border-radius:50%; pointer-events:none; transition:background .3s ease;
+  content:""; position:absolute; bottom:18px; width:220px; height:56px; border-radius:50%; pointer-events:none; transition:background .3s ease;
+  background:radial-gradient(ellipse at center,rgba(52,211,153,.32) 0,transparent 72%);
 }
-.viewer-box.watering .model-stage::before{
-  background:radial-gradient(ellipse at center, rgba(56, 189, 248, 0.40) 0%, transparent 72%);
-}
-.viewer-box.heating .model-stage::before{
-  background:radial-gradient(ellipse at center, rgba(251, 191, 36, 0.45) 0%, transparent 72%);
-}
-
-/* Esto es para las gotitas y el brillo de calor encima del modelo 3D */
-.fx-rain, .fx-heat{
-  position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s ease; z-index:2;
-}
+.viewer-box.watering .model-stage::before{background:radial-gradient(ellipse at center,rgba(56,189,248,.4) 0,transparent 72%)}
+.viewer-box.heating .model-stage::before{background:radial-gradient(ellipse at center,rgba(251,191,36,.45) 0,transparent 72%)}
+.fx-rain,.fx-heat{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .3s ease; z-index:2}
 .viewer-box.watering .fx-rain{opacity:1}
-.viewer-box.heating .fx-heat{
-  opacity:1;
-  background:radial-gradient(circle at 50% 18%, rgba(251,191,36,0.28) 0%, transparent 65%);
-}
-.drop{
-  position:absolute; top:-16px; width:3px; height:15px; border-radius:999px;
-  background:linear-gradient(180deg, transparent, var(--sky-light));
-  animation:fall 0.9s linear infinite;
-}
-.drop:nth-child(1){left:24%; animation-delay:0s}
-.drop:nth-child(2){left:38%; animation-delay:.25s}
-.drop:nth-child(3){left:50%; animation-delay:.1s}
-.drop:nth-child(4){left:63%; animation-delay:.4s}
-.drop:nth-child(5){left:75%; animation-delay:.18s}
-@keyframes fall{
-  0%{transform:translateY(0); opacity:0}
-  20%{opacity:.95}
-  100%{transform:translateY(250px); opacity:0}
-}
-
-model-viewer{
-  width:100%; height:100%; z-index:1;
-  background:transparent; --poster-color:transparent;
-}
+.viewer-box.heating .fx-heat{opacity:1; background:radial-gradient(circle at 50% 18%,rgba(251,191,36,.28) 0,transparent 65%)}
+.drop{position:absolute; top:-16px; width:3px; height:15px; border-radius:999px; background:linear-gradient(180deg,transparent,var(--sky-light)); animation:fall .9s linear infinite}
+.drop:nth-child(1){left:24%} .drop:nth-child(2){left:38%; animation-delay:.25s} .drop:nth-child(3){left:50%; animation-delay:.1s}
+.drop:nth-child(4){left:63%; animation-delay:.4s} .drop:nth-child(5){left:75%; animation-delay:.18s}
+@keyframes fall{0%{transform:translateY(0); opacity:0} 20%{opacity:.95} 100%{transform:translateY(250px); opacity:0}}
+model-viewer{width:100%; height:100%; z-index:1; background:transparent; --poster-color:transparent}
 .model-hint{
-  position:absolute; bottom:6px; left:50%; transform:translateX(-50%); z-index:3;
-  font-size:.7rem; font-weight:600; color:var(--ink);
-  background:rgba(13, 24, 19, 0.85); backdrop-filter:blur(8px);
-  padding:4px 12px; border-radius:999px; border:1px solid var(--sage-border);
-  pointer-events:none; white-space:nowrap;
+  position:absolute; bottom:6px; left:50%; transform:translateX(-50%); z-index:3; pointer-events:none; white-space:nowrap;
+  font-family:var(--font-hand); font-size:1.05rem; font-weight:500; color:var(--ink);
+  background:rgba(13,24,19,.85); backdrop-filter:blur(8px); padding:1px 14px; border-radius:999px; border:1px solid var(--sage-border);
 }
-:root[data-theme="light"] .model-hint{background:rgba(255,255,255,0.88);}
-.model-fallback{
-  display:none; height:100%; width:100%; align-items:center; justify-content:center; flex-direction:column;
-  gap:6px; padding:18px; font-size:.84rem; color:var(--muted);
-  border:1.5px dashed var(--sage-border); border-radius:16px;
-}
+:root[data-theme="light"] .model-hint{background:rgba(255,255,255,.88)}
+.model-fallback{display:none; height:100%; width:100%; align-items:center; justify-content:center; flex-direction:column; gap:6px; padding:18px; font-size:.84rem; color:var(--muted); border:1.5px dashed var(--sage-border); border-radius:16px; text-align:center}
 
-/* Esto es para las cajitas y barras de los 3 sensores */
-.sensors-strip{
-  width:100%; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:6px; z-index:3;
-}
-.sensor-pill{
-  background:var(--surface-alt); border:1px solid var(--sage-border); border-radius:14px;
-  padding:10px 9px; display:flex; flex-direction:column; align-items:center; gap:4px;
-}
-.sensor-pill span{font-family:var(--font-display); font-size:.71rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.05em}
-.sensor-pill strong{font-size:1.15rem; font-weight:700; color:var(--ink); font-family:var(--font-mono)}
-.s-bar{
-  width:100%; height:5px; background:rgba(255,255,255,0.08); border-radius:999px; overflow:hidden; margin-top:2px;
-}
-:root[data-theme="light"] .s-bar{background:rgba(0,0,0,0.08)}
-.s-bar div{
-  height:100%; width:0%; border-radius:999px;
-  background:linear-gradient(90deg, var(--leaf), var(--leaf-deep));
-  transition:width .45s ease;
-}
+/* SENSORES */
+.sensors-strip{width:100%; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:6px; z-index:3}
+.sensor-pill{background:var(--surface-alt); border:1px solid var(--sage-border); border-radius:16px 6px 16px 6px; padding:10px 9px; display:flex; flex-direction:column; align-items:center; gap:4px}
+.sensor-pill span{font-family:var(--font-hand); font-size:1.15rem; line-height:1; color:var(--muted); font-weight:700}
+.sensor-pill strong{font-family:var(--font-mono); font-size:1.15rem; font-weight:700}
+.s-bar{width:100%; height:5px; background:rgba(255,255,255,.08); border-radius:999px; overflow:hidden; margin-top:2px}
+:root[data-theme="light"] .s-bar{background:rgba(0,0,0,.08)}
+.s-bar div{height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--leaf),var(--leaf-deep)); transition:width .45s ease}
 
-/* Esto es para el círculo y texto de humedad promedio */
-.gauge-card{
-  padding:22px; display:flex; align-items:center; gap:20px;
-  background:linear-gradient(135deg, var(--surface-solid) 0%, var(--surface-alt) 100%);
-}
+/* MEDIDOR */
+.gauge-card{padding:22px; display:flex; align-items:center; gap:20px; background:linear-gradient(135deg,var(--surface-solid),var(--surface-alt))}
 .gauge-txt{flex:1}
-.gauge-txt h4{margin:0 0 5px; font-size:.78rem; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.06em}
+.gauge-txt h4{font-family:var(--font-hand); font-size:1.3rem; line-height:1.1; font-weight:700; color:var(--muted); margin-bottom:4px}
 .gauge-row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
-.gauge-txt .big{font-size:2.3rem; font-weight:700; line-height:1; color:var(--ink); letter-spacing:-0.03em}
+.gauge-txt .big{font-size:2.3rem; font-weight:700; line-height:1; letter-spacing:-.03em}
 .range-chip{font-family:var(--font-mono); font-size:.72rem; font-weight:700; color:var(--leaf-deep); background:var(--leaf-soft); border:1px solid var(--sage-border); padding:3px 9px; border-radius:7px}
-.gauge-txt .state{margin-top:9px; font-family:var(--font-display); font-size:.8rem; font-weight:700; padding:4px 13px; border-radius:999px; display:inline-block}
+.gauge-txt .state{margin-top:9px; font-family:var(--font-display); font-size:.82rem; font-weight:700; padding:4px 13px; border-radius:999px; display:inline-block}
 
-/* Esto es para los botones e interruptores de control */
-.controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px;}
-.ctrl{
-  padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;
-  position:relative; overflow:hidden;
-}
-.ctrl:hover{transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:rgba(52, 211, 153, 0.38);}
-.ctrl.auto-on{
-  border-color:rgba(52, 211, 153, 0.42);
-  background:linear-gradient(160deg, var(--surface-solid) 0%, rgba(16, 185, 129, 0.14) 100%);
-}
+/* CONTROLES */
+.controls{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+.ctrl{padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px}
+.ctrl:hover{transform:translateY(-2px); box-shadow:var(--shadow-hover); border-color:rgba(52,211,153,.4)}
+.ctrl.auto-on{border-color:rgba(52,211,153,.42); background:linear-gradient(160deg,var(--surface-solid),rgba(16,185,129,.14))}
 .ctrl-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
 .ctrl-title{display:flex; align-items:center; gap:10px}
-.ctrl-ico{
-  width:42px; height:42px; border-radius:13px; display:grid; place-items:center; font-size:1.25rem;
-  background:var(--leaf-soft); border:1px solid var(--sage-border); flex:none;
-}
-.ctrl-ico.sky{background:var(--sky-soft); border-color:rgba(56,189,248,0.3)}
-.ctrl-ico.amber{background:var(--amber-soft); border-color:rgba(251,191,36,0.3)}
-.ctrl-title h3{margin:0; font-size:1.05rem; font-weight:700; letter-spacing:-0.01em; color:var(--ink)}
+.ctrl-ico{width:42px; height:42px; border-radius:14px 5px 14px 5px; display:grid; place-items:center; font-size:1.25rem; background:var(--leaf-soft); border:1px solid var(--sage-border); flex:none}
+.ctrl-ico.sky{background:var(--sky-soft); border-color:rgba(56,189,248,.3)}
+.ctrl-ico.amber{background:var(--amber-soft); border-color:rgba(251,191,36,.3)}
+.ctrl-title h3{font-family:var(--font-serif); font-size:1.2rem; font-weight:700; letter-spacing:-.01em}
 .bulb{transition:.25s; filter:grayscale(1); opacity:.45}
 .bulb.on{filter:none; opacity:1; text-shadow:0 0 16px #facc15}
-.ctrl p.desc{margin:0; font-size:.85rem; color:var(--muted); line-height:1.5}
+.ctrl p.desc{margin:10px 0 0; font-size:.88rem; color:var(--muted)}
 .ctrl p.desc strong{color:var(--ink); font-weight:700}
-
 .switch{position:relative; width:48px; height:26px; flex:none}
 .switch input{opacity:0; width:0; height:0}
 .slider{position:absolute; inset:0; background:#23382e; border:1px solid var(--sage-border); border-radius:999px; cursor:pointer; transition:.25s}
 :root[data-theme="light"] .slider{background:#cbd9d1}
-.slider::before{
-  content:""; position:absolute; width:19px; height:19px; left:3px; top:2.5px;
-  background:#f2fbf6; border-radius:50%; transition:.25s; box-shadow:0 2px 5px rgba(0,0,0,0.35);
-}
-input:checked + .slider{background:linear-gradient(135deg, var(--leaf), var(--leaf-light)); border-color:transparent}
+.slider::before{content:""; position:absolute; width:19px; height:19px; left:3px; top:2.5px; background:#f2fbf6; border-radius:50%; transition:.25s; box-shadow:0 2px 5px rgba(0,0,0,.35)}
+input:checked + .slider{background:linear-gradient(135deg,var(--leaf),var(--leaf-light)); border-color:transparent}
 input:checked + .slider::before{transform:translateX(21px); background:#041a10}
+input:focus-visible + .slider{outline:2px solid var(--leaf-light); outline-offset:2px}
 
-.btn{
-  border:none; border-radius:12px; padding:11px 16px; font-size:.88rem; font-weight:700;
-  letter-spacing:.01em; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  transition:all .2s ease;
-}
-.btn:active{transform:scale(0.98)}
-.btn-primary{
-  background:linear-gradient(135deg, #10b981, #34d399); color:#041b11;
-  box-shadow:0 6px 18px -4px rgba(16, 185, 129, 0.45);
-}
+.btn{border:none; border-radius:12px 5px 12px 5px; padding:11px 16px; font-size:.9rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:all .2s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#10b981,#34d399); color:#041b11; box-shadow:0 6px 18px -4px rgba(16,185,129,.45)}
 .btn-primary:hover{filter:brightness(1.07)}
-.btn-danger{
-  background:linear-gradient(135deg, #ef4444, #f87171); color:#1f0505;
-  box-shadow:0 6px 18px -4px rgba(239, 68, 68, 0.45);
-}
-.btn-amber{
-  background:linear-gradient(135deg, #f59e0b, #fbbf24); color:#241302;
-  box-shadow:0 6px 18px -4px rgba(245, 158, 11, 0.45);
-}
-.btn-ghost{background:var(--surface-alt); color:var(--ink); border:1px solid var(--sage-border);}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#f87171); color:#1f0505; box-shadow:0 6px 18px -4px rgba(239,68,68,.45)}
+.btn-amber{background:linear-gradient(135deg,#f59e0b,#fbbf24); color:#241302; box-shadow:0 6px 18px -4px rgba(245,158,11,.45)}
+.btn-ghost{background:var(--surface-alt); color:var(--ink); border:1px solid var(--sage-border)}
 .btn-ghost:hover{background:var(--leaf-soft); border-color:var(--leaf-light)}
 
-/* Esto es para las tablas de historial */
-.monitor{padding:22px;}
-.m-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px;}
-.m-head h3{margin:0; font-size:1.08rem; font-weight:700; color:var(--ink); display:flex; align-items:center; gap:8px}
-.sub{font-size:.82rem; color:var(--muted); margin:0 0 14px}
-
-.botanical-table-wrap{
-  position:relative; border:1.5px solid var(--sage-border);
-  border-radius:20px 8px 20px 8px; background:var(--surface-solid); overflow:hidden;
-}
-.vine-corner{position:absolute; pointer-events:none; z-index:3; color:var(--leaf-light); opacity:.65;}
-.vine-tr{top:-2px; right:-2px;}
-.vine-bl{bottom:-2px; left:-2px; transform:rotate(180deg);}
+/* BITÁCORAS */
+.monitor{padding:22px}
+.m-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:2px}
+.m-head h3{font-family:var(--font-serif); font-size:1.4rem; font-weight:700; letter-spacing:-.01em; display:flex; align-items:center; gap:8px}
+.sub{font-family:var(--font-hand); font-size:1.2rem; line-height:1.2; color:var(--muted); margin:0 0 14px}
+.botanical-table-wrap{position:relative; border:1.5px solid var(--sage-border); border-radius:20px 8px 20px 8px; background:var(--surface-solid); overflow:hidden}
+.vine-corner{position:absolute; pointer-events:none; z-index:3; color:var(--leaf-light); opacity:.65}
+.vine-tr{top:-2px; right:-2px}
+.vine-bl{bottom:-2px; left:-2px; transform:rotate(180deg)}
 .vine-divider{
-  height:8px; width:100%; background-color:var(--surface-alt);
+  height:8px; width:100%; background-color:var(--surface-alt); border-bottom:1px solid var(--sage-border);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='10' viewBox='0 0 48 10'%3E%3Cpath d='M0 5 Q12 5 24 5 T48 5' stroke='%2334d399' stroke-opacity='0.35' stroke-width='1' fill='none'/%3E%3Cpath d='M14 5 C16 1.5, 20 1.5, 22 5 C20 5.5, 16 5.5, 14 5 Z' fill='%2334d399' fill-opacity='0.55'/%3E%3Cpath d='M34 5 C36 8.5, 40 8.5, 42 5 C40 4.5, 36 4.5, 34 5 Z' fill='%2334d399' fill-opacity='0.55'/%3E%3C/svg%3E");
-  border-bottom:1px solid var(--sage-border);
 }
-table{width:100%; border-collapse:collapse; font-size:.86rem;}
-thead th{
-  font-family:var(--font-display); text-align:left; font-size:.72rem; letter-spacing:.07em;
-  color:var(--leaf-deep); font-weight:700; padding:12px 14px; background:var(--surface-alt); text-transform:uppercase;
-}
-tbody{display:block; max-height:230px; overflow-y:auto;}
+table{width:100%; border-collapse:collapse; font-size:.88rem}
+thead th{font-family:var(--font-display); text-align:left; font-size:.8rem; font-weight:600; color:var(--leaf-deep); padding:12px 14px; background:var(--surface-alt)}
+tbody{display:block; max-height:230px; overflow-y:auto}
 tbody::-webkit-scrollbar{width:6px}
 tbody::-webkit-scrollbar-thumb{background:var(--sage-border); border-radius:999px}
-thead, tbody tr{display:table; width:100%; table-layout:fixed;}
-tbody tr{transition:background .15s ease}
-tbody tr:hover{background:rgba(52, 211, 153, 0.08);}
-td{padding:11px 14px; border-bottom:1px dashed var(--sage-border); vertical-align:middle; color:var(--ink)}
+thead,tbody tr{display:table; width:100%; table-layout:fixed}
+tbody tr:hover{background:rgba(52,211,153,.08)}
+td{padding:11px 14px; border-bottom:1px dashed var(--sage-border); vertical-align:middle}
 tr:last-child td{border-bottom:none}
-
-.badge{display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:999px; font-size:.77rem; font-weight:700;}
-.badge.sky{background:var(--sky-soft); color:#7dd3fc; border:1px solid rgba(56,189,248,0.28)}
-.badge.amber{background:var(--amber-soft); color:#fde68a; border:1px solid rgba(251,191,36,0.3)}
-.badge.red{background:var(--red-soft); color:#fca5a5;}
-.badge.leaf{background:var(--leaf-soft); color:var(--leaf-deep); border:1px solid var(--sage-border);}
+.badge{display:inline-flex; align-items:center; gap:5px; padding:4px 11px; border-radius:999px; font-family:var(--font-display); font-size:.78rem; font-weight:700}
+.badge.sky{background:var(--sky-soft); color:#7dd3fc; border:1px solid rgba(56,189,248,.28)}
+.badge.amber{background:var(--amber-soft); color:#fde68a; border:1px solid rgba(251,191,36,.3)}
+.badge.red{background:var(--red-soft); color:#fca5a5}
+.badge.leaf{background:var(--leaf-soft); color:var(--leaf-deep); border:1px solid var(--sage-border)}
 :root[data-theme="light"] .badge.sky{color:#0369a1}
 :root[data-theme="light"] .badge.amber{color:#b45309}
-.when{line-height:1.35; font-size:.82rem; font-weight:500; color:var(--ink)}
+.when{line-height:1.35; font-size:.84rem; font-weight:500}
 .when .clock{color:var(--muted); font-size:.74rem; font-family:var(--font-mono)}
 
-/* Esto es para la ventana de ajustes, los avisos flotantes y el pie de página */
-.overlay{position:fixed; inset:0; background:rgba(2, 6, 4, 0.72); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:50; padding:16px;}
+/* MODAL, TOAST, PIE */
+.overlay{position:fixed; inset:0; background:rgba(2,6,4,.72); backdrop-filter:blur(8px); display:none; align-items:center; justify-content:center; z-index:50; padding:16px}
 .overlay.show{display:flex}
-.panel{background:var(--surface-solid); border:1px solid var(--sage-border); border-radius:22px; max-width:430px; width:100%; padding:26px; box-shadow:var(--shadow-hover);}
-.panel h3{margin:0 0 16px; font-size:1.18rem; font-weight:700; color:var(--ink)}
+.panel{background:var(--surface-solid); border:1px solid var(--sage-border); border-radius:26px 8px 26px 8px; max-width:430px; width:100%; padding:26px; box-shadow:var(--shadow-hover)}
+.panel h3{font-family:var(--font-serif); font-size:1.4rem; font-weight:700; margin-bottom:16px}
 .field{margin-bottom:15px}
-.field label{display:block; font-size:.82rem; font-weight:600; color:var(--muted); margin-bottom:6px}
-.api-input{
-  width:100%; padding:10px 13px; border-radius:11px; border:1.5px solid var(--sage-border);
-  background:var(--surface-alt); color:var(--ink); font-family:var(--font-body); font-size:.92rem;
-}
+.field label{display:block; font-size:.84rem; font-weight:600; color:var(--muted); margin-bottom:6px}
+.api-input{width:100%; padding:10px 13px; border-radius:11px; border:1.5px solid var(--sage-border); background:var(--surface-alt); color:var(--ink); font-family:var(--font-body); font-size:.92rem}
 .api-input:focus{outline:none; border-color:var(--leaf-light)}
 .panel-foot{display:flex; justify-content:flex-end; gap:9px; margin-top:14px}
 .toast{
-  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(150%);
-  background:var(--surface-alt); color:var(--leaf-deep); border:1px solid var(--leaf-light);
-  padding:11px 22px; border-radius:999px; font-family:var(--font-display);
-  font-size:.86rem; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,0.6);
-  transition:.28s cubic-bezier(.22,1,.36,1); z-index:60;
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(150%); z-index:60;
+  background:var(--surface-alt); color:var(--leaf-deep); border:1px solid var(--leaf-light); padding:11px 22px; border-radius:999px;
+  font-family:var(--font-display); font-size:.88rem; font-weight:700; box-shadow:0 12px 30px rgba(0,0,0,.6); transition:.28s cubic-bezier(.22,1,.36,1);
 }
-.toast.show{transform:translateX(-50%) translateY(0);}
-footer{text-align:center; color:var(--muted); font-size:.82rem; padding:12px 20px 36px;}
-footer strong{font-family:var(--font-display); color:var(--ink)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{position:relative; text-align:center; color:var(--muted); font-family:var(--font-hand); font-size:1.2rem; line-height:1.25; padding:14px 20px 36px}
+footer strong{font-family:var(--font-serif); font-size:1rem; color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important; transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- Esto es para el encabezado con el logo, nombre del proyecto y estado de conexión -->
 <header>
   <div class="brand">
     <div class="tesoem-crest">
-      <svg width="38" height="38" viewBox="0 0 64 64" fill="none">
+      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path d="M32 5L54 15.5V34.5C54 46.8 44.2 54.8 32 58.5C19.8 54.8 10 46.8 10 34.5V15.5L32 5Z" fill="#0d1813" stroke="#34d399" stroke-width="2.8"/>
         <path d="M18 23H24.5L27 26.5M46 23H39.5L37 26.5M21 42H27.5L32 37.5L36.5 42H43" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round"/>
         <path d="M32 14.5C32 14.5 25 22.8 25 28.2C25 32.1 28.1 35.2 32 35.2C35.9 35.2 39 32.1 39 28.2C39 22.8 32 14.5 32 14.5Z" fill="rgba(56,189,248,0.2)" stroke="#38bdf8" stroke-width="2"/>
@@ -435,13 +289,12 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
   </div>
   <div class="head-actions">
     <div class="status-pill"><span class="dot" id="statusDot"></span><span id="statusTxt">Conectando...</span></div>
-    <button class="icon-btn" id="themeBtn" title="Alternar tema oscuro/claro">🌓</button>
-    <button class="icon-btn" id="openSettings" title="Configurar conexión y umbrales">⚙️</button>
+    <button class="icon-btn" id="themeBtn" title="Alternar tema oscuro/claro" aria-label="Alternar tema">🌓</button>
+    <button class="icon-btn" id="openSettings" title="Configurar conexión y umbrales" aria-label="Configuración">⚙️</button>
   </div>
 </header>
 
 <main>
-  <!-- Esto es para la columna izquierda: modelo 3D, lectura de los 3 sensores y promedio -->
   <section class="viewer">
     <div class="viewer-box" id="viewerStage">
       <div class="viewer-top">
@@ -449,26 +302,12 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
         <span class="chip-hw" id="hwStateBadge">En espera</span>
       </div>
 
-      <!-- Esto es para el modelo 3D de la planta y los efectos visuales -->
       <div class="model-stage">
-        <div class="fx-rain">
-          <span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span>
-        </div>
+        <div class="fx-rain"><span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span><span class="drop"></span></div>
         <div class="fx-heat"></div>
-
-        <model-viewer
-          id="plant3d"
-          src="./plantaweb.glb"
-          alt="Modelo 3D de planta AquaSmart"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1200"
-          rotation-per-second="22deg"
-          shadow-intensity="1.2"
-          exposure="1.15"
-          environment-image="neutral"
-          interaction-prompt="auto">
-        </model-viewer>
+        <model-viewer id="plant3d" src="./plantaweb.glb" alt="Modelo 3D de planta AquaSmart"
+          camera-controls auto-rotate auto-rotate-delay="1200" rotation-per-second="22deg"
+          shadow-intensity="1.2" exposure="1.15" environment-image="neutral" interaction-prompt="auto"></model-viewer>
         <div class="model-fallback" id="modelFallback">
           <strong>🌱 No se encontró <code>plantaweb.glb</code></strong>
           <span>Verifica que el archivo <code>plantaweb.glb</code> esté en la misma carpeta que <code>index.html</code> en GitHub.</span>
@@ -476,42 +315,22 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
         <span class="model-hint" id="modelHint">Arrastra para girar · Pellizca o rueda para zoom</span>
       </div>
 
-      <!-- Esto es para mostrar cada sensor por separado -->
       <div class="sensors-strip">
-        <div class="sensor-pill">
-          <span>Sensor 1</span>
-          <strong id="valHum1">--%</strong>
-          <div class="s-bar"><div id="barHum1"></div></div>
-        </div>
-        <div class="sensor-pill">
-          <span>Sensor 2</span>
-          <strong id="valHum2">--%</strong>
-          <div class="s-bar"><div id="barHum2"></div></div>
-        </div>
-        <div class="sensor-pill">
-          <span>Sensor 3</span>
-          <strong id="valHum3">--%</strong>
-          <div class="s-bar"><div id="barHum3"></div></div>
-        </div>
+        <div class="sensor-pill"><span>Sensor 1</span><strong id="valHum1">--%</strong><div class="s-bar"><div id="barHum1"></div></div></div>
+        <div class="sensor-pill"><span>Sensor 2</span><strong id="valHum2">--%</strong><div class="s-bar"><div id="barHum2"></div></div></div>
+        <div class="sensor-pill"><span>Sensor 3</span><strong id="valHum3">--%</strong><div class="s-bar"><div id="barHum3"></div></div></div>
       </div>
     </div>
 
-    <!-- Esto es para mostrar la humedad promedio y el estado general de la planta -->
     <div class="card gauge-card">
-      <svg width="90" height="90" viewBox="0 0 86 86">
-        <defs>
-          <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#10b981"/>
-            <stop offset="100%" stop-color="#6ee7b7"/>
-          </linearGradient>
-        </defs>
-        <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="9"/>
-        <circle id="gaugeArc" cx="43" cy="43" r="36" fill="none" stroke="url(#gaugeGrad)" stroke-width="9"
-          stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 43 43)"/>
+      <svg width="90" height="90" viewBox="0 0 86 86" aria-hidden="true">
+        <defs><linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#6ee7b7"/></linearGradient></defs>
+        <circle cx="43" cy="43" r="36" fill="none" stroke="rgba(128,160,142,0.22)" stroke-width="9"/>
+        <circle id="gaugeArc" cx="43" cy="43" r="36" fill="none" stroke="url(#gaugeGrad)" stroke-width="9" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="226" transform="rotate(-90 43 43)"/>
         <text id="gaugeNum" x="43" y="49" text-anchor="middle" font-family="Fira Code,monospace" font-size="17" font-weight="700" fill="var(--ink)">--</text>
       </svg>
       <div class="gauge-txt">
-        <h4>Humedad promedio (3 sensores)</h4>
+        <h4>Humedad promedio de los 3 sensores</h4>
         <div class="gauge-row">
           <div class="big mono" id="avgLabel">--%</div>
           <span class="range-chip" id="rangeBadge">Óptimo: 10% – 80%</span>
@@ -521,87 +340,62 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
     </div>
   </section>
 
-  <!-- Esto es para la columna derecha: controles de bomba/foco y tablas de historial -->
   <section style="display:flex; flex-direction:column; gap:20px;">
-    <!-- Esto es para cambiar entre modo automático y manual, y controlar bomba y foco -->
     <div class="controls">
       <div class="card ctrl auto-on" id="autoCard">
         <div>
           <div class="ctrl-head">
-            <div class="ctrl-title">
-              <div class="ctrl-ico">🤖</div>
-              <h3>Modo Automático</h3>
-            </div>
-            <label class="switch"><input type="checkbox" id="autoToggle" checked><span class="slider"></span></label>
+            <div class="ctrl-title"><div class="ctrl-ico">🤖</div><h3>Modo Automático</h3></div>
+            <label class="switch"><input type="checkbox" id="autoToggle" checked aria-label="Modo automático"><span class="slider"></span></label>
           </div>
-          <p class="desc" style="margin-top:10px">Riega si baja de <strong id="thresholdLabel">10%</strong> (hasta 60%) y enciende el foco si supera <strong id="maxLabel">80%</strong>.</p>
+          <p class="desc">Riega si baja de <strong id="thresholdLabel">10%</strong> (hasta 60%) y enciende el foco si supera <strong id="maxLabel">80%</strong>.</p>
         </div>
       </div>
 
       <div class="card ctrl">
         <div>
-          <div class="ctrl-head">
-            <div class="ctrl-title">
-              <div class="ctrl-ico sky">💧</div>
-              <h3>Bomba de Riego</h3>
-            </div>
-          </div>
-          <p class="desc" style="margin-top:10px">Activa o detiene manualmente el relevador de la bomba de agua.</p>
+          <div class="ctrl-head"><div class="ctrl-title"><div class="ctrl-ico sky">💧</div><h3>Bomba de Riego</h3></div></div>
+          <p class="desc">Activa o detiene manualmente el relevador de la bomba de agua.</p>
         </div>
         <button class="btn btn-primary" id="waterBtn">Encender Bomba</button>
       </div>
 
       <div class="card ctrl">
         <div>
-          <div class="ctrl-head">
-            <div class="ctrl-title">
-              <div class="ctrl-ico amber"><span class="bulb" id="bulbIcon">💡</span></div>
-              <h3>Foco de Calor</h3>
-            </div>
-          </div>
-          <p class="desc" style="margin-top:10px">Activa o apaga manualmente el relevador del foco térmico.</p>
+          <div class="ctrl-head"><div class="ctrl-title"><div class="ctrl-ico amber"><span class="bulb" id="bulbIcon">💡</span></div><h3>Foco de Calor</h3></div></div>
+          <p class="desc">Activa o apaga manualmente el relevador del foco térmico.</p>
         </div>
         <button class="btn btn-ghost" id="focoBtn">Encender Foco</button>
       </div>
     </div>
 
-    <!-- Esto es para la tabla de historial del riego y la bomba -->
     <div class="card monitor">
       <div class="m-head">
         <h3>🌱 Bitácora de Riego y Bomba</h3>
         <button class="btn btn-ghost" id="refreshBtn">↻ Sincronizar</button>
       </div>
       <p class="sub">Historial en tiempo real de activaciones de bomba y lecturas registradas</p>
-
       <div class="botanical-table-wrap">
-        <svg class="vine-corner vine-tr" width="70" height="48" viewBox="0 0 76 52" fill="none">
+        <svg class="vine-corner vine-tr" width="70" height="48" viewBox="0 0 76 52" fill="none" aria-hidden="true">
           <path d="M74 2 C54 4, 38 14, 26 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M56 7 C52 1, 44 2, 44 8 C49 9, 53 8, 56 7 Z" fill="currentColor" fill-opacity="0.35"/>
           <path d="M43 15 C46 21, 53 21, 55 15 C50 14, 46 14, 43 15 Z" fill="currentColor" fill-opacity="0.35"/>
         </svg>
-        <table>
-          <thead><tr><th style="width:12%">ID</th><th style="width:24%">Origen</th><th style="width:34%">Evento / Humedad</th><th>Fecha y hora (México)</th></tr></thead>
-        </table>
+        <table><thead><tr><th style="width:12%">ID</th><th style="width:24%">Origen</th><th style="width:34%">Evento / Humedad</th><th>Fecha y hora (México)</th></tr></thead></table>
         <div class="vine-divider"></div>
         <table><tbody id="rowsRiego"></tbody></table>
       </div>
     </div>
 
-    <!-- Esto es para la tabla de historial del foco de calor -->
     <div class="card monitor">
-      <div class="m-head">
-        <h3>🔥 Bitácora del Foco de Calor</h3>
-      </div>
+      <div class="m-head"><h3>🔥 Bitácora del Foco de Calor</h3></div>
       <p class="sub">Historial de encendido y apagado térmico para regular el exceso de humedad</p>
-
       <div class="botanical-table-wrap">
-        <svg class="vine-corner vine-bl" width="70" height="48" viewBox="0 0 76 52" fill="none">
+        <svg class="vine-corner vine-bl" width="70" height="48" viewBox="0 0 76 52" fill="none" aria-hidden="true">
           <path d="M74 2 C54 4, 38 14, 26 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <path d="M56 7 C52 1, 44 2, 44 8 C49 9, 53 8, 56 7 Z" fill="currentColor" fill-opacity="0.35"/>
         </svg>
-        <table>
-          <thead><tr><th style="width:12%">ID</th><th style="width:28%">Estado del Foco</th><th style="width:20%">Humedad</th><th style="width:16%">Modo</th><th>Fecha y hora (México)</th></tr></thead>
-        </table>
+        <table><thead><tr><th style="width:12%">ID</th><th style="width:28%">Estado del Foco</th><th style="width:20%">Humedad</th><th style="width:16%">Modo</th><th>Fecha y hora (México)</th></tr></thead></table>
         <div class="vine-divider"></div>
         <table><tbody id="rowsFoco"></tbody></table>
       </div>
@@ -609,28 +403,17 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
   </section>
 </main>
 
-<!-- Esto es para el pie de página con los datos del equipo -->
 <footer>
   <strong>TESOEM · Ingeniería en Sistemas Computacionales · Grupo 5S2</strong><br>
   AquaSmart IoT — Control bidireccional Raspberry Pi Pico WH + Render + Aiven MySQL
 </footer>
 
-<!-- Esto es para la ventana donde se cambia la URL y los umbrales -->
 <div class="overlay" id="overlay">
   <div class="panel">
     <h3>⚙️ Conexión y Umbrales</h3>
-    <div class="field">
-      <label for="apiUrl">URL del servidor en Render</label>
-      <input class="api-input" id="apiUrl" placeholder="https://tu-servicio.onrender.com">
-    </div>
-    <div class="field">
-      <label for="thresholdInput">Encender riego automático por debajo de (%)</label>
-      <input class="api-input" id="thresholdInput" type="number" min="0" max="100" value="10">
-    </div>
-    <div class="field">
-      <label for="maxInput">Encender foco de calor por encima de (%)</label>
-      <input class="api-input" id="maxInput" type="number" min="0" max="100" value="80">
-    </div>
+    <div class="field"><label for="apiUrl">URL del servidor en Render</label><input class="api-input" id="apiUrl" placeholder="https://tu-servicio.onrender.com"></div>
+    <div class="field"><label for="thresholdInput">Encender riego automático por debajo de (%)</label><input class="api-input" id="thresholdInput" type="number" min="0" max="100" value="10"></div>
+    <div class="field"><label for="maxInput">Encender foco de calor por encima de (%)</label><input class="api-input" id="maxInput" type="number" min="0" max="100" value="80"></div>
     <div class="panel-foot">
       <button class="btn btn-ghost" id="closeSettings">Cancelar</button>
       <button class="btn btn-primary" id="saveSettings">Guardar</button>
@@ -640,21 +423,11 @@ footer strong{font-family:var(--font-display); color:var(--ink)}
 <div class="toast" id="toast"></div>
 
 <script>
-// Esto es para la dirección del servidor y los valores que guarda la página
 const DEFAULT_API_URL = "https://alexcalixto10000-pixel-github-io.onrender.com";
 
-let state = {
-  apiUrl: DEFAULT_API_URL,
-  modo_auto: 1,
-  orden_bomba: 0,
-  orden_foco: 0,
-  umbral_min: 10,
-  umbral_max: 80
-};
-
+let state = { apiUrl: DEFAULT_API_URL, modo_auto: 1, orden_bomba: 0, orden_foco: 0, umbral_min: 10, umbral_max: 80 };
 let sincronizando = false;
 
-// Esto es para recuperar configuraciones guardadas en el navegador
 try {
   const saved = JSON.parse(localStorage.getItem("riego_cfg") || "{}");
   if (DEFAULT_API_URL && !DEFAULT_API_URL.includes("TU-SERVICIO")) {
@@ -665,15 +438,12 @@ try {
   if (saved.theme === "light") document.documentElement.setAttribute("data-theme", "light");
 } catch (e) {}
 
-// Esto es para buscar elementos de la página más rápido
 const $ = s => document.querySelector(s);
 
-// Esto es para quitar la etiqueta del pin del texto del evento
 function limpiarPin(txt) {
   return String(txt || "").replace(/\s*\(GP\d+\)/gi, "");
 }
 
-// Esto es para mostrar un aviso si no carga el modelo 3D
 const mv = $("#plant3d");
 if (mv) {
   mv.addEventListener("error", () => {
@@ -683,22 +453,14 @@ if (mv) {
   });
 }
 
-// Esto es para acomodar la fecha y hora de México en las tablas
 function fmtFecha(fechaStr) {
   const d = new Date(fechaStr);
   if (isNaN(d)) return { line: fechaStr || "--", clock: "" };
-  const line = d.toLocaleDateString("es-MX", {
-    timeZone: "America/Mexico_City",
-    weekday: "short", day: "numeric", month: "short", year: "numeric"
-  });
-  const clock = d.toLocaleTimeString("es-MX", {
-    timeZone: "America/Mexico_City",
-    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true
-  });
+  const line = d.toLocaleDateString("es-MX", { timeZone: "America/Mexico_City", weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  const clock = d.toLocaleTimeString("es-MX", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
   return { line: line[0].toUpperCase() + line.slice(1), clock };
 }
 
-// Esto es para mostrar un mensajito rápido abajo en la pantalla
 function toast(msg) {
   const t = $("#toast");
   t.textContent = msg;
@@ -706,7 +468,6 @@ function toast(msg) {
   setTimeout(() => t.classList.remove("show"), 2200);
 }
 
-// Esto es para actualizar botones, luces, sensores y medidores con los datos nuevos
 function actualizarUIControl(est) {
   if (!est) return;
   state.modo_auto = Number(est.modo_auto);
@@ -736,9 +497,7 @@ function actualizarUIControl(est) {
   const stage = $("#viewerStage");
   stage.classList.toggle("watering", bombaActiva);
   stage.classList.toggle("heating", !bombaActiva && focoActivo);
-  if (mv) {
-    mv.setAttribute("exposure", focoActivo ? "1.45" : "1.15");
-  }
+  if (mv) mv.setAttribute("exposure", focoActivo ? "1.45" : "1.15");
 
   $("#hwStateBadge").textContent = bombaActiva ? "💧 Bomba ON" : (focoActivo ? "🔥 Foco ON" : "🌿 Monitoreando");
 
@@ -747,18 +506,19 @@ function actualizarUIControl(est) {
   const h3 = Math.max(0, Math.min(100, Number(est.hum3 || 0)));
   const prom = Math.round((h1 + h2 + h3) / 3);
 
-  $("#valHum1").textContent = h1.toFixed(1) + "%";
-  $("#valHum2").textContent = h2.toFixed(1) + "%";
-  $("#valHum3").textContent = h3.toFixed(1) + "%";
-  $("#barHum1").style.width = h1 + "%";
-  $("#barHum2").style.width = h2 + "%";
-  $("#barHum3").style.width = h3 + "%";
+  [[1, h1], [2, h2], [3, h3]].forEach(([n, v]) => {
+    $("#valHum" + n).textContent = v.toFixed(1) + "%";
+    const bar = $("#barHum" + n);
+    bar.style.width = v + "%";
+    // Barra roja si está seca, ámbar si hay exceso, verde si está en rango
+    bar.style.background = v <= state.umbral_min ? "linear-gradient(90deg,#ef4444,#f87171)"
+      : v > state.umbral_max ? "linear-gradient(90deg,#f59e0b,#fbbf24)" : "";
+  });
 
   $("#avgLabel").textContent = prom + "%";
   $("#gaugeNum").textContent = prom + "%";
+  $("#gaugeArc").setAttribute("stroke-dashoffset", 226 - (226 * prom / 100));
 
-  const off = 226 - (226 * prom / 100);
-  $("#gaugeArc").setAttribute("stroke-dashoffset", off);
   const hs = $("#healthState");
   if (prom <= state.umbral_min) {
     hs.textContent = "Sustrato seco · Requiere riego";
@@ -772,7 +532,6 @@ function actualizarUIControl(est) {
   }
 }
 
-// Esto es para traer los datos y bitácoras desde el servidor
 async function sincronizarTodo() {
   if (sincronizando) return;
 
@@ -787,10 +546,7 @@ async function sincronizarTodo() {
   try {
     const res = await fetch(base + "/todo", { signal: AbortSignal.timeout(45000) });
     const paquete = await res.json();
-
-    if (!res.ok || paquete.error) {
-      throw new Error(paquete.error || ("HTTP " + res.status));
-    }
+    if (!res.ok || paquete.error) throw new Error(paquete.error || ("HTTP " + res.status));
 
     const datos = paquete.datos || [];
     const focos = paquete.foco || [];
@@ -801,7 +557,6 @@ async function sincronizarTodo() {
 
     actualizarUIControl(estado);
 
-    // Esto es para llenar la tabla de riego
     $("#rowsRiego").innerHTML = datos.length ? datos.map(r => {
       const f = fmtFecha(r.fecha);
       return `<tr>
@@ -812,7 +567,6 @@ async function sincronizarTodo() {
       </tr>`;
     }).join("") : `<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin registros de riego aún.</td></tr>`;
 
-    // Esto es para llenar la tabla del foco
     $("#rowsFoco").innerHTML = focos.length ? focos.map(r => {
       const f = fmtFecha(r.fecha);
       const encendido = /ENCENDIDO/i.test(r.evento);
@@ -828,15 +582,12 @@ async function sincronizarTodo() {
   } catch (e) {
     console.error("Fallo de conexión:", e);
     $("#statusDot").className = "dot off";
-    $("#statusTxt").textContent = e.name === "TimeoutError"
-      ? "Despertando Render (espera 30s)..."
-      : "Error BD: " + e.message.slice(0, 38);
+    $("#statusTxt").textContent = e.name === "TimeoutError" ? "Despertando Render (espera 30s)..." : "Error BD: " + e.message.slice(0, 38);
   } finally {
     sincronizando = false;
   }
 }
 
-// Esto es para mandar órdenes (modo, bomba, foco o umbrales) al servidor
 async function enviarOrden(payload, mensajeToast) {
   const base = state.apiUrl.replace(/\/$/, "");
   try {
@@ -846,9 +597,7 @@ async function enviarOrden(payload, mensajeToast) {
       body: JSON.stringify(payload)
     });
     const nuevo = await res.json();
-    if (!res.ok || nuevo.error) {
-      throw new Error(nuevo.error || ("HTTP " + res.status));
-    }
+    if (!res.ok || nuevo.error) throw new Error(nuevo.error || ("HTTP " + res.status));
     actualizarUIControl(nuevo);
     toast(mensajeToast);
     setTimeout(sincronizarTodo, 1500);
@@ -857,7 +606,6 @@ async function enviarOrden(payload, mensajeToast) {
   }
 }
 
-// Esto es para lo que pasa al tocar cada botón de la pantalla
 $("#autoToggle").onchange = e => {
   const val = e.target.checked ? 1 : 0;
   enviarOrden({ modo_auto: val }, val ? "Modo automático ACTIVADO" : "Modo manual ACTIVADO");
@@ -878,19 +626,13 @@ $("#refreshBtn").onclick = () => {
   toast("Sincronizando con Aiven...");
 };
 
-// Esto es para cambiar entre tema oscuro y claro
 $("#themeBtn").onclick = () => {
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
-  if (isLight) {
-    document.documentElement.removeAttribute("data-theme");
-    localStorage.setItem("riego_cfg", JSON.stringify({ apiUrl: state.apiUrl, theme: "dark" }));
-  } else {
-    document.documentElement.setAttribute("data-theme", "light");
-    localStorage.setItem("riego_cfg", JSON.stringify({ apiUrl: state.apiUrl, theme: "light" }));
-  }
+  if (isLight) document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme", "light");
+  try { localStorage.setItem("riego_cfg", JSON.stringify({ apiUrl: state.apiUrl, theme: isLight ? "dark" : "light" })); } catch (e) {}
 };
 
-// Esto es para abrir, cerrar y guardar la ventana de configuración
 $("#openSettings").onclick = () => {
   $("#apiUrl").value = state.apiUrl;
   $("#thresholdInput").value = state.umbral_min;
@@ -902,15 +644,13 @@ $("#saveSettings").onclick = () => {
   state.apiUrl = $("#apiUrl").value.trim();
   const uMin = Number($("#thresholdInput").value) || 10;
   const uMax = Number($("#maxInput").value) || 80;
-  localStorage.setItem("riego_cfg", JSON.stringify({
-    apiUrl: state.apiUrl,
-    theme: document.documentElement.getAttribute("data-theme") || "dark"
-  }));
+  try {
+    localStorage.setItem("riego_cfg", JSON.stringify({ apiUrl: state.apiUrl, theme: document.documentElement.getAttribute("data-theme") || "dark" }));
+  } catch (e) {}
   $("#overlay").classList.remove("show");
   enviarOrden({ umbral_min: uMin, umbral_max: uMax }, "Configuración guardada");
 };
 
-// Esto es para cargar los datos al abrir y seguir actualizando cada 2.5 segundos
 sincronizarTodo();
 setInterval(sincronizarTodo, 2500);
 </script>
